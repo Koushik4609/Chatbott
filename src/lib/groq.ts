@@ -76,10 +76,19 @@ export async function* streamChatResponse(
             };
         });
 
+        let role: 'user' | 'assistant' | 'system';
+        if (h.role === 'model') {
+            role = 'assistant';
+        } else if (h.role === 'user' || h.role === 'system' || h.role === 'assistant') {
+            role = h.role;
+        } else {
+            role = 'user'; // Fallback
+        }
+
         return {
-            role: (h.role === 'model' ? 'assistant' : h.role) as any,
+            role,
             content
-        } as Groq.Chat.Completions.ChatCompletionMessageParam;
+        };
     });
 
     // Handle current user parts with clear separation between Context and Request
@@ -177,17 +186,27 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
         let current = "";
         
         for (const s of sentences) {
-            if (current.length + s.length < 180) {
-                current += s;
+            let sentence = s;
+            // If a single sentence is extremely long, split it hard
+            while (sentence.length > 180) {
+                chunks.push(sentence.substring(0, 180).trim());
+                sentence = sentence.substring(180);
+            }
+
+            if (current.length + sentence.length < 180) {
+                current += sentence;
             } else {
                 if (current.trim()) chunks.push(current.trim());
-                current = s;
+                current = sentence;
             }
         }
         if (current.trim()) chunks.push(current.trim());
 
-        const fetchChunk = async (chunkText: string) => {
-            const expressiveText = `[cheerful] [soft] ${chunkText}`;
+        const fetchChunk = async (chunkText: string, isFirst: boolean) => {
+            const expressiveText = isFirst ? `[cheerful] [soft] ${chunkText}` : chunkText;
+            // Orpheus has a strict 200 char limit
+            const finalInput = expressiveText.length > 200 ? expressiveText.substring(0, 200) : expressiveText;
+
             const response = await fetch("https://api.groq.com/openai/v1/audio/speech", {
                 method: "POST",
                 headers: {
@@ -197,7 +216,7 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
                 body: JSON.stringify({
                     model: "canopylabs/orpheus-v1-english",
                     voice: "autumn",
-                    input: expressiveText,
+                    input: finalInput,
                     response_format: "wav"
                 })
             });
@@ -206,9 +225,9 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
         };
 
         const blobs = [];
-        for (const chunk of chunks) {
+        for (let i = 0; i < chunks.length; i++) {
             try {
-                blobs.push(await fetchChunk(chunk));
+                blobs.push(await fetchChunk(chunks[i], i === 0));
                 await new Promise(res => setTimeout(res, 350)); // Prevent Orpheus rate limits
             } catch (err) {
                 console.error("Failed a TTS chunk:", err);

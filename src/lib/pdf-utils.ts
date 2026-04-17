@@ -30,8 +30,8 @@ export async function extractTextFromPdf(data: Uint8Array | string): Promise<str
             const textContent = await page.getTextContent();
             
             // Filter and join text items carefully to preserve spacing
-            const pageText = (textContent.items as { str: string }[])
-                .map(item => item.str)
+            const pageText = textContent.items
+                .map(item => ('str' in item ? (item as { str: string }).str : ''))
                 .filter(str => str.trim().length > 0)
                 .join(' ');
                 

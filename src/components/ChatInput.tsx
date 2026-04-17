@@ -174,7 +174,7 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
     };
 
     const removeFile = (index: number) => {
-        setFiles(files.filter((_, i: number) => i !== index));
+        setFiles(files.filter((_, i) => i !== index));
     };
 
     const isProcessing = files.some(f => !f.processed);

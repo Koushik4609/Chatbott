@@ -111,6 +111,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         const words = text.split(/\s+/).filter(w => w.length > 0);
         setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
+        (window as any)._lastSyncIdx = -1;
 
         if (words.length === 0) return;
 
@@ -150,10 +151,13 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                 
                 // Keep the last word active if we slightly overshot the duration
                 if (activeIdx === -1 && timeMs >= durationMs) activeIdx = words.length - 1;
-                if (activeIdx !== -1) {
+                
+                if (activeIdx !== -1 && activeIdx !== (window as any)._lastSyncIdx) {
+                    (window as any)._lastSyncIdx = activeIdx;
                     setCurrentWordIndex(activeIdx);
                     (window as any).currentActiveWordText = words[activeIdx];
                     (window as any).currentWordStartTime = Date.now();
+                    (window as any).currentWordDuration = wordTimings[activeIdx].end - wordTimings[activeIdx].start;
                 }
                 
                 animationFrameRef.current = requestAnimationFrame(syncTranscript);
@@ -277,9 +281,10 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         let displayBase = fullText.replace(/<think>[\s\S]*?<\/think>/gi, '');
 
         const cleanText = displayBase
-            .replace(/<\/?(review|question|score)>/gi, ' ')
             .replace(/<score>[\s\S]*?<\/score>/gi, '')
+            .replace(/<\/?(review|question)>/gi, ' ')
             .replace(/[*#_~]/g, '')
+            .replace(/\s+/g, ' ')
             .trim();
             
         const displayText = formatDisplay(displayBase);

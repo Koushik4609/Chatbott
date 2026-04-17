@@ -46,8 +46,13 @@ export interface Note {
 
 function App() {
   const [sessions, setSessions] = useState<Session[]>(() => {
-    const saved = localStorage.getItem('chat-sessions');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('chat-sessions');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      console.error("Failed to parse sessions from localStorage", e);
+      return [];
+    }
   });
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -63,8 +68,13 @@ function App() {
   const [xp, setXp] = useState(() => Number(localStorage.getItem('study-xp')) || 0);
   const [level, setLevel] = useState(() => Number(localStorage.getItem('study-level')) || 1);
   const [studyNotes, setStudyNotes] = useState<Note[]>(() => {
-    const saved = localStorage.getItem('study-notes');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('study-notes');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      console.error("Failed to parse study notes from localStorage", e);
+      return [];
+    }
   });
   const [dashboardStats, setDashboardStats] = useState<DashboardStats>(() => {
     const defaultStats = {
@@ -110,8 +120,13 @@ function App() {
     return defaultStats;
   });
   const [targetExam, setTargetExam] = useState<{ date: string, title: string } | null>(() => {
-    const saved = localStorage.getItem('study-target-exam');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('study-target-exam');
+      return saved ? JSON.parse(saved) : null;
+    } catch (e) {
+      console.error("Failed to parse target exam from localStorage", e);
+      return null;
+    }
   });
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);

@@ -3,6 +3,18 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils, VRM } from '@pixiv/three-vrm';
 
+declare global {
+    interface Window {
+        vrmGlobal?: VRM;
+        currentTtsLevel?: number;
+        isUsingRealPCM?: boolean;
+        currentActiveWordText?: string;
+        currentWordStartTime?: number;
+        currentWordDuration?: number;
+        isBlinking?: boolean;
+    }
+}
+
 interface VRMAvatarProps {
     status: 'idle' | 'speaking' | 'listening' | 'thinking';
 }
@@ -52,7 +64,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
             (gltf) => {
                 const vrm = gltf.userData.vrm as VRM;
                 vrmRef.current = vrm;
-                (window as any).vrmGlobal = vrm;
+                window.vrmGlobal = vrm;
 
                 VRMUtils.removeUnnecessaryJoints(gltf.scene);
 
@@ -115,10 +127,10 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
             const vrm = vrmRef.current;
             if (vrm && vrm.expressionManager) {
                 if (isSpeakingRef.current) {
-                    const level = typeof (window as any).currentTtsLevel === 'number' ? (window as any).currentTtsLevel : 0;
+                    const level = typeof window.currentTtsLevel === 'number' ? window.currentTtsLevel : 0;
                     let mouthOpen = Math.min(Math.max(level * 3.5, 0), 1.0);
                     // Fallback to basic random flap if using browser TTS which provides no PCM data
-                    if (mouthOpen === 0 && isSpeakingRef.current && !(window as any).isUsingRealPCM) {
+                    if (mouthOpen === 0 && isSpeakingRef.current && !window.isUsingRealPCM) {
                         mouthOpen = Math.random() * 0.4 + 0.1;
                     }
                     
@@ -126,9 +138,9 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                     ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm.expressionManager.setValue(v, 0));
                     
                     if (mouthOpen > 0.02) {
-                        const wordText = ((window as any).currentActiveWordText || '').toLowerCase().replace(/[^a-z]/g, '');
-                        const startTime = (window as any).currentWordStartTime || Date.now();
-                        const duration = (window as any).currentWordDuration || 300;
+                        const wordText = (window.currentActiveWordText || '').toLowerCase().replace(/[^a-z]/g, '');
+                        const startTime = window.currentWordStartTime || Date.now();
+                        const duration = window.currentWordDuration || 300;
                         const elapsed = Date.now() - startTime;
                         
                         // Extract vowels from the current word to catch phonemes
@@ -163,13 +175,18 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                     }
                 } else {
                     ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm.expressionManager.setValue(v, 0));
-                    
-                    if (Math.random() > 0.98) {
-                        vrm.expressionManager.setValue('blink', 1);
+                }
+
+                // Global natural blinking (independent of speaking to emulate human behavior)
+                if (Math.random() > 0.98 && !window.isBlinking) {
+                    window.isBlinking = true;
+                    if (vrm.expressionManager) vrm.expressionManager.setValue('blink', 1);
+                    setTimeout(() => {
+                        if (vrm.expressionManager) vrm.expressionManager.setValue('blink', 0);
                         setTimeout(() => {
-                            if (vrm.expressionManager) vrm.expressionManager.setValue('blink', 0);
-                        }, 150);
-                    }
+                           window.isBlinking = false;
+                        }, 50); // slight cooldown
+                    }, 150); // eye closed duration
                 }
             }
         };
