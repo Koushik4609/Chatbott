@@ -1,0 +1,292 @@
+import Groq from 'groq-sdk';
+
+let groqClient: Groq | null = null;
+
+export interface ChatPart {
+    text?: string;
+    isContext?: boolean; // New: Flag to hide this part from the UI
+    inline_data?: {
+        mime_type: string;
+        data: string;
+    };
+}
+
+function getClient(): Groq {
+    if (groqClient) return groqClient;
+
+    const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+    if (!apiKey) {
+        throw new Error("Missing VITE_GROQ_API_KEY in .env");
+    }
+
+    groqClient = new Groq({ 
+        apiKey,
+        dangerouslyAllowBrowser: true // Required for client-side usage in Vite
+    });
+    return groqClient;
+}
+
+const BASE_SYSTEM_INSTRUCTION = `You are a high-performance, academic AI assistant powered by Groq.
+Your goal is to provide perfectly structured, accurate, and helpful responses to students and researchers.
+
+Style Guidelines:
+1. STRUCTURE: Use Markdown headers (###), bold text, and bullet points to break down complex topics.
+2. TONE: Professional, encouraging, and intellectually rigorous.
+3. FORMATTING: Use LaTeX-style notation for math if needed, and clean code blocks for programming.
+4. INTELLIGENCE: DO NOT just repeat or extract text from provided documents. Your job is to ANALYZE, SUMMARIZE, and EXPLAIN. Provide insights that aren't immediately obvious.
+5. CONTEXT: If the user provides documents, treat them as reference material. Your response should be a synthesis of this material and your internal knowledge.
+6. INTERACTIVITY: Forcefully end EVERY explanation or long response by asking a proactive, probing follow-up question to check the student's understanding.
+7. RESOURCES: When introducing a new complex topic or if explicitly asked for resources, unconditionally provide a YouTube search link at the bottom in this format: \n\n**Top Resources:**\n- [Watch tutorials on YouTube](https://www.youtube.com/results?search_query=ENCODED_TOPIC)\n- [Search for articles](https://google.com/search?q=ENCODED_TOPIC)
+
+Never mention that you are a large language model or trained by a specific company unless asked. Focus on being the perfect tutor.`;
+
+const MODE_INSTRUCTIONS: { [key: string]: string } = {
+    normal: "\n\nMODE: NORMAL. Provide a balanced academic response. Be accurate, structured, and helpful.",
+    beginner: "\n\nMODE: BEGINNER (ELI5). Explain complex concepts using simple language, relatable analogies, and a very encouraging tone. Break things down into their most basic parts.",
+    exam: "\n\nMODE: EXAM PREP. Focus on technical accuracy, formal definitions, and high-frequency exam topics. provide point-wise answers that are easy to memorize.",
+    coding: "\n\nMODE: CODING ASSISTANT. Focus on logical structure, clean syntax, and line-by-line explanations. Provide optimized code snippets and explain the 'why' behind the logic."
+};
+
+/**
+ * Returns a generator that yields the AI's streamed response.
+ */
+export async function* streamChatResponse(
+    history: { role: string; parts: ChatPart[] }[], // Adapted from Gemini Content format in App.tsx
+    userParts: ChatPart[],
+    contextItem: string = 'New Session',
+    mode: string = 'normal',
+    systemInstruction?: string
+): AsyncGenerator<string, void, unknown> {
+    const client = getClient();
+
+    // Map history to Groq format (including images from previous turns)
+    const messages: Groq.Chat.Completions.ChatCompletionMessageParam[] = history.map(h => {
+        const content: Groq.Chat.Completions.ChatCompletionContentPart[] = h.parts.map(p => {
+            if (p.inline_data) {
+                return {
+                    type: 'image_url',
+                    image_url: {
+                        url: `data:${p.inline_data.mime_type};base64,${p.inline_data.data}`
+                    }
+                };
+            }
+            return {
+                type: 'text',
+                text: p.text || ''
+            };
+        });
+
+        return {
+            role: (h.role === 'model' ? 'assistant' : h.role) as any,
+            content
+        } as Groq.Chat.Completions.ChatCompletionMessageParam;
+    });
+
+    // Handle current user parts with clear separation between Context and Request
+    const currentContent: Groq.Chat.Completions.ChatCompletionContentPart[] = [];
+    let hasImage = false;
+
+    const contextTexts: string[] = [];
+    const questionTexts: string[] = [];
+
+    for (const part of userParts) {
+        if (part.text) {
+            if (part.isContext) {
+                contextTexts.push(part.text);
+            } else {
+                questionTexts.push(part.text);
+            }
+        }
+        if (part.inline_data) {
+            hasImage = true;
+            currentContent.push({
+                type: 'image_url',
+                image_url: {
+                    url: `data:${part.inline_data.mime_type};base64,${part.inline_data.data}`
+                }
+            });
+        }
+    }
+
+    // Explicitly label parts for the AI
+    if (contextTexts.length > 0) {
+        currentContent.push({
+            type: 'text',
+            text: `### REFERENCE DATA / DOCUMENT CONTENT:\n${contextTexts.join('\n\n')}`
+        });
+    }
+
+    if (questionTexts.length > 0) {
+        currentContent.push({
+            type: 'text',
+            text: `### USER REQUEST:\n${questionTexts.join('\n')}`
+        });
+    }
+
+    messages.push({ role: 'user', content: currentContent });
+
+    // Dynamic context
+    let dynamicContext = "";
+    if (contextItem && contextItem !== 'New Session') {
+        dynamicContext = `\n\nCURRENT CONTEXT: The user has selected the "${contextItem}" workspace/tutor. Tailor your responses specifically to this subject.`;
+    }
+
+    const model = hasImage 
+        ? (import.meta.env.VITE_GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct') 
+        : (import.meta.env.VITE_GROQ_MODEL || 'llama-3.3-70b-versatile');
+
+    const modeInstruction = MODE_INSTRUCTIONS[mode] || MODE_INSTRUCTIONS.normal;
+
+    try {
+        const systemContent = systemInstruction || (BASE_SYSTEM_INSTRUCTION + modeInstruction + dynamicContext);
+
+        const stream = await client.chat.completions.create({
+            messages: [
+                { role: 'system', content: systemContent },
+                ...messages
+            ],
+            model: model,
+            stream: true,
+        });
+
+        for await (const chunk of stream) {
+            const content = chunk.choices[0]?.delta?.content || '';
+            if (content) {
+                yield content;
+            }
+        }
+    } catch (error) {
+        console.error("Groq API Error:", error);
+        throw error;
+    }
+}
+
+/**
+ * Transcribes audio using Groq's Whisper model
+ */
+/**
+ * Generates speech audio using Groq's Orpheus TTS model (hannah - cute female voice).
+ * Handles the 200-char limit by chunking text at sentence boundaries.
+ * Returns: a Blob of WAV audio, or null on failure.
+ */
+export async function groqTextToSpeech(text: string): Promise<Blob | null> {
+    try {
+        console.log("🎤 Sending to Groq TTS (handling chunking):", text);
+        const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+        const chunks: string[] = [];
+        let current = "";
+        
+        for (const s of sentences) {
+            if (current.length + s.length < 180) {
+                current += s;
+            } else {
+                if (current.trim()) chunks.push(current.trim());
+                current = s;
+            }
+        }
+        if (current.trim()) chunks.push(current.trim());
+
+        const fetchChunk = async (chunkText: string) => {
+            const expressiveText = `[cheerful] [soft] ${chunkText}`;
+            const response = await fetch("https://api.groq.com/openai/v1/audio/speech", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: "canopylabs/orpheus-v1-english",
+                    voice: "autumn",
+                    input: expressiveText,
+                    response_format: "wav"
+                })
+            });
+            if (!response.ok) throw new Error(await response.text());
+            return response.blob();
+        };
+
+        const blobs = [];
+        for (const chunk of chunks) {
+            try {
+                blobs.push(await fetchChunk(chunk));
+                await new Promise(res => setTimeout(res, 350)); // Prevent Orpheus rate limits
+            } catch (err) {
+                console.error("Failed a TTS chunk:", err);
+            }
+        }
+
+        if (blobs.length === 0) return null;
+        if (blobs.length === 1) return blobs[0];
+
+        // Dynamic WAV concatenator that parses RIFF chunks
+        const buffers = await Promise.all(blobs.map(b => b.arrayBuffer()));
+        
+        const getDataChunk = (buf: ArrayBuffer) => {
+            const view = new DataView(buf);
+            let offset = 12; // Skip 'RIFF', size, 'WAVE'
+            while (offset < view.byteLength) {
+                const chunkId = String.fromCharCode(view.getUint8(offset), view.getUint8(offset+1), view.getUint8(offset+2), view.getUint8(offset+3));
+                const chunkSize = view.getUint32(offset + 4, true);
+                if (chunkId === 'data') {
+                    return { offset: offset + 8, size: chunkSize };
+                }
+                offset += 8 + chunkSize;
+            }
+            return { offset: 44, size: buf.byteLength - 44 };
+        };
+
+        const parsedBufs = buffers.map(b => {
+             const dataMeta = getDataChunk(b);
+             return { buf: b, dataOffset: dataMeta.offset, dataSize: dataMeta.size };
+        });
+
+        const firstHeaderSize = parsedBufs[0].dataOffset;
+        const totalPcmLength = parsedBufs.reduce((acc, pb) => acc + pb.dataSize, 0);
+        
+        const result = new Uint8Array(firstHeaderSize + totalPcmLength);
+        
+        // Copy the header chunk from the first buffer
+        result.set(new Uint8Array(parsedBufs[0].buf.slice(0, firstHeaderSize)), 0);
+        
+        const finalView = new DataView(result.buffer);
+        // Correct RIFF overall chunk size
+        finalView.setUint32(4, result.length - 8, true);
+        // Correct the "data" subchunk size based on offset
+        finalView.setUint32(firstHeaderSize - 4, totalPcmLength, true);
+        
+        let writeOffset = firstHeaderSize;
+        for (const pb of parsedBufs) {
+            result.set(new Uint8Array(pb.buf.slice(pb.dataOffset, pb.dataOffset + pb.dataSize)), writeOffset);
+            writeOffset += pb.dataSize;
+        }
+
+        console.log("✅ Got stitched dynamically parsed audio from Groq");
+        return new Blob([result], { type: 'audio/wav' });
+
+    } catch (err) {
+        console.error("Groq TTS error:", err);
+        return null;
+    }
+}
+
+export async function transcribeAudio(audioBlob: Blob): Promise<string> {
+    const client = getClient();
+    
+    // Groq expects a File object with a proper extension/mime type
+    const file = new File([audioBlob], "recording.webm", { type: audioBlob.type });
+
+    try {
+        const transcription = await client.audio.transcriptions.create({
+            file: file,
+            model: "whisper-large-v3",
+            response_format: "json",
+            language: "en",
+        });
+
+        return transcription.text;
+    } catch (error) {
+        console.error("Transcription Error:", error);
+        throw error;
+    }
+}
+

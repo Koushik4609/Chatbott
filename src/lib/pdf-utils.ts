@@ -1,0 +1,52 @@
+import * as pdfjs from 'pdfjs-dist';
+
+// Configure PDF.js worker using a local file in the public directory
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+
+/**
+ * Extracts text content from a PDF file provided as a Uint8Array.
+ */
+export async function extractTextFromPdf(data: Uint8Array | string): Promise<string> {
+    try {
+        let uint8Array: Uint8Array;
+        
+        if (typeof data === 'string') {
+            // Handle legacy base64 if needed, but arrayBuffer is preferred
+            const binaryData = atob(data);
+            uint8Array = new Uint8Array(binaryData.length);
+            for (let i = 0; i < binaryData.length; i++) {
+                uint8Array[i] = binaryData.charCodeAt(i);
+            }
+        } else {
+            uint8Array = data;
+        }
+
+        const loadingTask = pdfjs.getDocument({ data: uint8Array });
+        const pdf = await loadingTask.promise;
+        let fullText = '';
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            
+            // Filter and join text items carefully to preserve spacing
+            const pageText = (textContent.items as { str: string }[])
+                .map(item => item.str)
+                .filter(str => str.trim().length > 0)
+                .join(' ');
+                
+            if (pageText.trim()) {
+                fullText += `[Page ${i}]\n${pageText}\n\n`;
+            }
+        }
+
+        if (!fullText.trim()) {
+            throw new Error("No readable text found in PDF.");
+        }
+
+        return fullText.trim();
+    } catch (error) {
+        console.error("Error extracting text from PDF:", error);
+        throw error;
+    }
+}

@@ -1,0 +1,2450 @@
+{
+  "C": [
+    {
+      "question": "What is the time complexity of the given C code snippet: for (i = 0; i < n; i++) { for (j = 0; j < n; j++) { printf(\"*\"); } }",
+      "options": [
+        "O(n log n)",
+        "O(n^2)",
+        "O(n^3)",
+        "O(n)"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The time complexity is O(n^2) because there are two nested loops, each of which runs in O(n) time.",
+      "explanationWrong": "Option 1 is incorrect because the code has two nested loops, making the time complexity greater than O(n). Option 3 is incorrect because there is no logarithmic factor in the code. Option 4 is incorrect because there are only two nested loops, not three."
+    },
+    {
+      "question": "What is the purpose of the 'const' keyword in C?",
+      "options": [
+        "To declare a class that can be inherited",
+        "To declare a function that can be overridden",
+        "To declare a variable that can be modified",
+        "To declare a variable that cannot be modified"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'const' keyword is used to declare a variable that cannot be modified once it is initialized.",
+      "explanationWrong": "Option 1 is incorrect because 'const' variables cannot be modified. Options 3 and 4 are incorrect because C does not support object-oriented programming concepts like functions that can be overridden or classes that can be inherited."
+    },
+    {
+      "question": "What is the difference between 'break' and 'continue' statements in C?",
+      "options": [
+        "'break' skips the rest of the loop, 'continue' skips the current iteration",
+        "'break' stops the loop, 'continue' restarts the loop",
+        "'break' restarts the loop, 'continue' stops the loop",
+        "'break' skips the current iteration, 'continue' skips the rest of the loop"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'break' statement skips the rest of the loop, while the 'continue' statement skips the current iteration and moves on to the next one.",
+      "explanationWrong": "Option 1 is incorrect because it reverses the roles of 'break' and 'continue'. Options 3 and 4 are incorrect because they misdescribe the behavior of both statements."
+    },
+    {
+      "question": "What is the purpose of the 'static' keyword in C?",
+      "options": [
+        "To declare a variable that can only be accessed from within the same file",
+        "To declare a function that can be called from any file",
+        "To declare a variable that can be accessed from any file",
+        "To declare a function that can only be called from within the same file"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'static' keyword is used to declare a variable that can only be accessed from within the same file.",
+      "explanationWrong": "Option 1 is incorrect because 'static' variables have internal linkage, meaning they can only be accessed from within the same file. Options 3 and 4 are incorrect because the 'static' keyword applies to variables, not functions."
+    },
+    {
+      "question": "What is the difference between 'calloc' and 'malloc' in C?",
+      "options": [
+        "'calloc' allocates memory but does not initialize it, 'malloc' allocates memory and initializes it to zero",
+        "'calloc' is faster than 'malloc'",
+        "'malloc' is faster than 'calloc'",
+        "'calloc' allocates memory and initializes it to zero, 'malloc' allocates memory but does not initialize it"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'calloc' function allocates memory and initializes it to zero, while the 'malloc' function allocates memory but does not initialize it.",
+      "explanationWrong": "Option 1 is incorrect because it reverses the roles of 'calloc' and 'malloc'. Options 3 and 4 are incorrect because the speed difference between 'calloc' and 'malloc' is typically negligible."
+    },
+    {
+      "question": "What is the purpose of the 'sizeof' operator in C?",
+      "options": [
+        "To get the value of a variable",
+        "To get the type of a variable",
+        "To get the size of a variable or data type",
+        "To get the address of a variable"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'sizeof' operator is used to get the size of a variable or data type in bytes.",
+      "explanationWrong": "Option 1 is incorrect because the address-of operator '&' is used to get the address of a variable. Option 2 is incorrect because the value of a variable can be obtained using the variable name itself. Option 4 is incorrect because C does not have a built-in operator to get the type of a variable."
+    },
+    {
+      "question": "What is the difference between 'NULL' and 'void*' in C?",
+      "options": [
+        "'NULL' and 'void*' are interchangeable",
+        "'NULL' is a pointer to any data type, 'void*' is a macro that represents a null pointer",
+        "'NULL' is a macro that represents a null pointer, 'void*' is a pointer to any data type",
+        "'NULL' is a pointer to a null-terminated string, 'void*' is a pointer to any data type"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'NULL' macro represents a null pointer, while 'void*' is a pointer to any data type.",
+      "explanationWrong": "Option 1 is incorrect because it reverses the roles of 'NULL' and 'void*'. Option 3 is incorrect because 'NULL' and 'void*' are not interchangeable, although 'NULL' can be assigned to a 'void*' pointer. Option 4 is incorrect because 'NULL' does not specifically represent a pointer to a null-terminated string."
+    },
+    {
+      "question": "What is the purpose of the 'assert' macro in C?",
+      "options": [
+        "To handle compile-time errors",
+        "To optimize the code",
+        "To handle runtime errors",
+        "To test assumptions about the code"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'assert' macro is used to test assumptions about the code, such as the value of a variable or the state of a function.",
+      "explanationWrong": "Option 1 is incorrect because 'assert' is not typically used to handle runtime errors, but rather to detect programming errors. Option 2 is incorrect because 'assert' is evaluated at runtime, not compile-time. Option 4 is incorrect because 'assert' does not optimize the code."
+    },
+    {
+      "question": "What is the difference between a 'struct' and a 'union' in C?",
+      "options": [
+        "A 'struct' can hold multiple values, a 'union' can hold only one value",
+        "A 'struct' is used for object-oriented programming, a 'union' is used for procedural programming",
+        "A 'struct' can hold only one value, a 'union' can hold multiple values",
+        "A 'struct' is used for procedural programming, a 'union' is used for object-oriented programming"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "A 'struct' can hold multiple values, while a 'union' can hold only one value at a time.",
+      "explanationWrong": "Option 2 is incorrect because it reverses the roles of 'struct' and 'union'. Options 3 and 4 are incorrect because C does not support object-oriented programming, and 'struct' and 'union' are used for different purposes in procedural programming."
+    },
+    {
+      "question": "What is the purpose of the 'volatile' keyword in C?",
+      "options": [
+        "To declare a variable that can be optimized by the compiler",
+        "To declare a variable that cannot be optimized by the compiler",
+        "To declare a variable that can be modified by multiple threads",
+        "To declare a variable that cannot be modified by multiple threads"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'volatile' keyword is used to declare a variable that cannot be optimized by the compiler, because its value may change unexpectedly.",
+      "explanationWrong": "Option 1 is incorrect because 'volatile' does not provide thread safety. Option 2 is incorrect because 'volatile' does not prevent a variable from being modified by multiple threads. Option 3 is incorrect because 'volatile' actually prevents the compiler from optimizing the variable."
+    },
+    {
+      "question": "What is the time complexity of the following C code: for (int i = 0; i < n; i++) { for (int j = 0; j < n; j++) { printf(\"*\"); } }",
+      "options": [
+        "O(n log n)",
+        "O(n^2)",
+        "O(2^n)",
+        "O(n)"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The code has two nested loops, each running in O(n) time, resulting in a total time complexity of O(n) * O(n) = O(n^2).",
+      "explanationWrong": "Option 1 is incorrect because the code has two loops, not one. Option 3 is incorrect because there is no logarithmic operation. Option 4 is incorrect because the code does not involve exponential growth."
+    },
+    {
+      "question": "What is the purpose of the 'volatile' keyword in C?",
+      "options": [
+        "To declare a variable that is stored in read-only memory",
+        "To declare a variable that is optimized by the compiler",
+        "To declare a variable that can be modified by multiple threads",
+        "To declare a constant variable"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'volatile' keyword is used to declare a variable that can be modified by multiple threads or external factors, ensuring that the compiler generates code that always reads the variable from its original location.",
+      "explanationWrong": "Option 1 is incorrect because 'const' is used for constant variables. Option 3 is incorrect because 'volatile' actually prevents the compiler from optimizing the variable. Option 4 is incorrect because 'volatile' does not imply read-only memory."
+    },
+    {
+      "question": "What is the difference between 'calloc' and 'malloc' in C?",
+      "options": [
+        "'calloc' is used for arrays, while 'malloc' is used for single variables",
+        "'calloc' initializes the allocated memory to zero, while 'malloc' does not",
+        "'calloc' allocates memory on the stack, while 'malloc' allocates memory on the heap",
+        "'calloc' is faster than 'malloc'"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The main difference between 'calloc' and 'malloc' is that 'calloc' initializes the allocated memory to zero, while 'malloc' does not.",
+      "explanationWrong": "Option 1 is incorrect because both 'calloc' and 'malloc' allocate memory on the heap. Option 3 is incorrect because the speed difference is negligible. Option 4 is incorrect because both 'calloc' and 'malloc' can be used for arrays and single variables."
+    },
+    {
+      "question": "What is the purpose of the 'assert' macro in C?",
+      "options": [
+        "To check for programming errors during debugging",
+        "To improve code performance",
+        "To validate user input",
+        "To handle runtime errors"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'assert' macro is used to check for programming errors during debugging, allowing developers to verify that their code is working as expected.",
+      "explanationWrong": "Option 1 is incorrect because 'assert' is not meant for handling runtime errors. Option 2 is incorrect because 'assert' is not related to user input. Option 4 is incorrect because 'assert' can actually decrease performance in release builds."
+    },
+    {
+      "question": "What is the difference between a 'struct' and a 'union' in C?",
+      "options": [
+        "A 'struct' can contain functions, while a 'union' cannot",
+        "A 'struct' is used for homogeneous data, while a 'union' is used for heterogeneous data",
+        "A 'struct' is passed by value, while a 'union' is passed by reference",
+        "A 'struct' allocates separate memory for each member, while a 'union' allocates shared memory for all members"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The main difference between a 'struct' and a 'union' is that a 'struct' allocates separate memory for each member, while a 'union' allocates shared memory for all members.",
+      "explanationWrong": "Option 1 is incorrect because neither 'struct' nor 'union' can contain functions in C. Option 2 is incorrect because both 'struct' and 'union' can be used for heterogeneous data. Option 4 is incorrect because both 'struct' and 'union' can be passed by value or reference."
+    },
+    {
+      "question": "What is the purpose of the 'const' keyword in C?",
+      "options": [
+        "To declare a variable that cannot be modified after initialization",
+        "To declare a variable that can be modified by multiple threads",
+        "To declare a variable that is stored in read-only memory",
+        "To declare a variable that is optimized by the compiler"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'const' keyword is used to declare a variable that cannot be modified after initialization, ensuring that the variable's value remains constant throughout its lifetime.",
+      "explanationWrong": "Option 1 is incorrect because 'const' does not imply thread-safety. Option 2 is incorrect because 'const' does not affect compiler optimizations. Option 3 is incorrect because 'const' does not necessarily imply read-only memory."
+    },
+    {
+      "question": "What is the difference between 'static' and 'dynamic' memory allocation in C?",
+      "options": [
+        "'static' allocation is used for global variables, while 'dynamic' allocation is used for local variables",
+        "'static' allocation is more secure than 'dynamic' allocation",
+        "'static' allocation is done at compile-time, while 'dynamic' allocation is done at runtime",
+        "'static' allocation is faster than 'dynamic' allocation"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The main difference between 'static' and 'dynamic' memory allocation is that 'static' allocation is done at compile-time, while 'dynamic' allocation is done at runtime.",
+      "explanationWrong": "Option 1 is incorrect because the speed difference is negligible. Option 2 is incorrect because 'static' allocation can be used for both global and local variables. Option 4 is incorrect because 'static' allocation is not inherently more secure than 'dynamic' allocation."
+    },
+    {
+      "question": "What is the purpose of the 'extern' keyword in C?",
+      "options": [
+        "To declare a variable that is optimized by the compiler",
+        "To declare a variable that is initialized at runtime",
+        "To declare a variable that can be accessed by multiple files",
+        "To declare a variable that is stored in read-only memory"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'extern' keyword is used to declare a variable that can be accessed by multiple files, allowing for shared variables across different source files.",
+      "explanationWrong": "Option 2 is incorrect because 'extern' does not affect compiler optimizations. Option 3 is incorrect because 'extern' does not imply read-only memory. Option 4 is incorrect because 'extern' does not imply runtime initialization."
+    },
+    {
+      "question": "What is the difference between a 'pointer' and a 'reference' in C?",
+      "options": [
+        "A 'pointer' is passed by value, while a 'reference' is passed by reference",
+        "A 'pointer' is used for arrays, while a 'reference' is used for single variables",
+        "A 'pointer' is a memory address, while a 'reference' is an alias for a variable",
+        "A 'pointer' is an alias for a variable, while a 'reference' is a memory address"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The main difference between a 'pointer' and a 'reference' is that a 'pointer' is a memory address, while a 'reference' is an alias for a variable.",
+      "explanationWrong": "Note: C does not have a built-in 'reference' type like C++. However, the concept of a 'reference' can be emulated using pointers. Option 1 is incorrect because it reverses the definitions. Option 3 is incorrect because both 'pointer' and 'reference' can be used for arrays and single variables. Option 4 is incorrect because both 'pointer' and 'reference' can be passed by value or reference."
+    },
+    {
+      "question": "What is the purpose of the 'sizeof' operator in C?",
+      "options": [
+        "To get the memory address of a variable",
+        "To get the value of a variable",
+        "To get the size of a variable or data type in bytes",
+        "To get the number of elements in an array"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'sizeof' operator is used to get the size of a variable or data type in bytes, allowing developers to determine the memory requirements of their code.",
+      "explanationWrong": "Option 1 is incorrect because the '&' operator is used to get the memory address of a variable. Option 2 is incorrect because the variable name itself is used to get its value. Option 4 is incorrect because the '/sizeof' idiom is used to get the number of elements in an array, not the 'sizeof' operator alone."
+    },
+    {
+      "question": "What is the primary difference between a dangling pointer and a wild pointer in C?",
+      "options": [
+        "A dangling pointer points to a valid memory location, while a wild pointer does not",
+        "A dangling pointer is used for dynamic memory allocation, while a wild pointer is used for static memory allocation",
+        "A dangling pointer is initialized to NULL, while a wild pointer is not",
+        "A dangling pointer points to freed memory, while a wild pointer points to an arbitrary location"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "A dangling pointer points to memory that was once allocated but has since been freed, while a wild pointer points to an arbitrary, potentially invalid location.",
+      "explanationWrong": "The other options are incorrect because they do not accurately describe the differences between dangling and wild pointers. A dangling pointer does not point to a valid memory location, and a wild pointer is not limited to static memory allocation."
+    },
+    {
+      "question": "How does the C standard library function 'qsort' handle duplicate elements in an array?",
+      "options": [
+        "It removes duplicate elements",
+        "It leaves the order of duplicate elements unchanged",
+        "It sorts duplicate elements to the end of the array",
+        "It sorts duplicate elements to the beginning of the array"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'qsort' function in C is not guaranteed to preserve the order of equal elements, but in practice, most implementations are stable sorts, which means that the order of equal elements is preserved.",
+      "explanationWrong": "The other options are incorrect because 'qsort' does not remove duplicate elements or guarantee a specific order for them."
+    },
+    {
+      "question": "What is the purpose of the 'restrict' keyword in C?",
+      "options": [
+        "To declare a pointer as restricted, allowing the compiler to make optimizations",
+        "To declare a variable as volatile",
+        "To declare a function as inline",
+        "To declare a variable as constant"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'restrict' keyword is used to inform the compiler that a pointer is the only pointer to a particular object, allowing the compiler to make optimizations that would not be possible without this information.",
+      "explanationWrong": "The other options are incorrect because 'restrict' does not declare a variable as constant, inline, or volatile."
+    },
+    {
+      "question": "What is the difference between 'fork' and 'vfork' system calls in C?",
+      "options": [
+        "'fork' creates a new process and copies the parent's memory, while 'vfork' creates a new process without copying the parent's memory",
+        "'fork' creates a new process without copying the parent's memory, while 'vfork' creates a new process and copies the parent's memory",
+        "'fork' creates a new process, while 'vfork' creates a new thread",
+        "'fork' creates a new thread, while 'vfork' creates a new process"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'fork' system call creates a new process and copies the parent's memory, while 'vfork' creates a new process without copying the parent's memory, instead sharing the same memory space until the child process calls 'exec' or exits.",
+      "explanationWrong": "The other options are incorrect because 'fork' and 'vfork' both create new processes, not threads, and 'vfork' does not copy the parent's memory."
+    },
+    {
+      "question": "How does the C standard library function 'scanf' handle whitespace characters in the input format string?",
+      "options": [
+        "It ignores whitespace characters",
+        "It treats whitespace characters as literal characters",
+        "It treats whitespace characters as separators between format specifiers",
+        "It treats whitespace characters as format specifiers"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'scanf' function ignores whitespace characters in the input format string, unless they are within a format specifier or are used to separate format specifiers.",
+      "explanationWrong": "The other options are incorrect because 'scanf' does not treat whitespace characters as literal characters or format specifiers, and it does not always treat them as separators between format specifiers."
+    },
+    {
+      "question": "What is the purpose of the 'sigaction' structure in C?",
+      "options": [
+        "To declare a signal mask",
+        "To declare a signal queue",
+        "To declare a signal handler function",
+        "To specify the action to be taken when a signal is received"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'sigaction' structure is used to specify the action to be taken when a signal is received, including the signal handler function to be called and any flags or masks to be applied.",
+      "explanationWrong": "The other options are incorrect because 'sigaction' is not used to declare a signal handler function, signal mask, or signal queue, although it may contain a pointer to a signal handler function."
+    },
+    {
+      "question": "How does the C standard library function 'malloc' handle memory alignment?",
+      "options": [
+        "It does not perform any memory alignment",
+        "It aligns memory to the maximum alignment requirement of the system",
+        "It aligns memory to the nearest word boundary",
+        "It aligns memory to the nearest byte boundary"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'malloc' function aligns memory to the maximum alignment requirement of the system, which is typically the size of the largest primitive data type.",
+      "explanationWrong": "The other options are incorrect because 'malloc' does not align memory to the nearest byte or word boundary, and it does perform memory alignment."
+    },
+    {
+      "question": "What is the difference between a 'struct' and a 'union' in C?",
+      "options": [
+        "A 'struct' is used to define a single variable, while a 'union' is used to define a collection of variables",
+        "A 'struct' is used to define a collection of variables that share the same memory location, while a 'union' is used to define a collection of variables, each with its own memory location",
+        "A 'struct' is used to define a collection of variables, while a 'union' is used to define a single variable",
+        "A 'struct' is used to define a collection of variables, each with its own memory location, while a 'union' is used to define a collection of variables that share the same memory location"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "A 'struct' is used to define a collection of variables, each with its own memory location, while a 'union' is used to define a collection of variables that share the same memory location.",
+      "explanationWrong": "The other options are incorrect because they do not accurately describe the difference between 'struct' and 'union'."
+    },
+    {
+      "question": "What is the purpose of the 'volatile' keyword in C?",
+      "options": [
+        "To inform the compiler that a variable's value may change unexpectedly",
+        "To declare a variable as static",
+        "To declare a variable as constant",
+        "To declare a variable as automatic"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'volatile' keyword is used to inform the compiler that a variable's value may change unexpectedly, such as due to external events or concurrent access, and that the compiler should not optimize access to the variable.",
+      "explanationWrong": "The other options are incorrect because 'volatile' does not declare a variable as constant, static, or automatic."
+    },
+    {
+      "question": "How does the C standard library function 'pthread_create' handle thread creation?",
+      "options": [
+        "It creates a new thread and starts executing the specified function immediately",
+        "It creates a new thread and starts executing the specified function after a short delay",
+        "It creates a new thread and starts executing the specified function when the scheduler allows it",
+        "It creates a new process and starts executing the specified function"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'pthread_create' function creates a new thread and starts executing the specified function when the scheduler allows it, which may be immediately or after a delay.",
+      "explanationWrong": "The other options are incorrect because 'pthread_create' does not guarantee immediate execution of the specified function, and it creates a new thread, not a new process."
+    },
+    {
+      "question": "What is the primary difference between a dangling pointer and a wild pointer in C?",
+      "options": [
+        "A dangling pointer is a pointer that has been freed, while a wild pointer is an uninitialized pointer",
+        "A dangling pointer points to a non-existent memory location, while a wild pointer points to a random memory location",
+        "A dangling pointer is an uninitialized pointer, while a wild pointer is a pointer that has been freed",
+        "A dangling pointer points to a random memory location, while a wild pointer points to a non-existent memory location"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "A dangling pointer is a pointer that points to memory that has already been freed or deleted, while a wild pointer is an uninitialized pointer that points to a random memory location.",
+      "explanationWrong": "The other options are incorrect because they either confuse the definitions of dangling and wild pointers or describe them inaccurately."
+    },
+    {
+      "question": "What is the purpose of the 'restrict' keyword in C?",
+      "options": [
+        "To indicate that a pointer is not aliased",
+        "To indicate that a function is pure",
+        "To indicate that a variable is not modified",
+        "To indicate that a pointer is aliased"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'restrict' keyword is used to inform the compiler that a pointer is not aliased, meaning that it is the only pointer that points to a particular object.",
+      "explanationWrong": "The other options are incorrect because they either describe the opposite of the 'restrict' keyword or describe a different concept altogether."
+    },
+    {
+      "question": "What is the difference between a struct and a union in C?",
+      "options": [
+        "A struct is a collection of variables of different types, while a union is a collection of variables of the same type",
+        "A struct is a collection of variables of the same type, while a union is a collection of variables of different types",
+        "A struct is a collection of variables that are stored in contiguous memory locations, while a union is a collection of variables that are stored in non-contiguous memory locations",
+        "A struct is a collection of variables that are stored in non-contiguous memory locations, while a union is a collection of variables that are stored in contiguous memory locations"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "A struct is a collection of variables that are stored in contiguous memory locations, while a union is a collection of variables that are stored in the same memory location.",
+      "explanationWrong": "The other options are incorrect because they either confuse the definitions of structs and unions or describe them inaccurately."
+    },
+    {
+      "question": "What is the purpose of the 'volatile' keyword in C?",
+      "options": [
+        "To indicate that a variable is modified by the program",
+        "To indicate that a variable's value can change unexpectedly",
+        "To indicate that a variable is not modified by the program",
+        "To indicate that a variable is accessed by multiple threads"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'volatile' keyword is used to inform the compiler that a variable's value can change unexpectedly, such as when it is accessed by multiple threads or modified by an external source.",
+      "explanationWrong": "The other options are incorrect because they either describe the opposite of the 'volatile' keyword or describe a different concept altogether."
+    },
+    {
+      "question": "What is the difference between a function pointer and a pointer to a function in C?",
+      "options": [
+        "A function pointer is a function that returns a pointer, while a pointer to a function is a pointer that points to a function",
+        "A function pointer is a pointer that points to a block of memory that contains a function, while a pointer to a function is a pointer that points to the entry point of a function",
+        "A function pointer is a pointer that points to a function, while a pointer to a function is a function that returns a pointer",
+        "A function pointer and a pointer to a function are the same thing"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "A function pointer and a pointer to a function are the same thing, both referring to a pointer that points to the entry point of a function.",
+      "explanationWrong": "The other options are incorrect because they either confuse the definitions of function pointers and pointers to functions or describe them inaccurately."
+    },
+    {
+      "question": "What is the purpose of the 'const' keyword in C?",
+      "options": [
+        "To indicate that a variable is modified by the program",
+        "To indicate that a variable is initialized at compile-time",
+        "To indicate that a variable is initialized at runtime",
+        "To indicate that a variable is not modified by the program"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'const' keyword is used to inform the compiler that a variable is not modified by the program, allowing the compiler to perform optimizations and preventing accidental modifications.",
+      "explanationWrong": "The other options are incorrect because they either describe the opposite of the 'const' keyword or describe a different concept altogether."
+    },
+    {
+      "question": "What is the difference between a static variable and a global variable in C?",
+      "options": [
+        "A static variable is a variable that is local to a single function, while a global variable is a variable that is shared by all functions",
+        "A static variable is a variable that is shared by all functions, while a global variable is a variable that is local to a single function",
+        "A static variable is a variable that is initialized at compile-time, while a global variable is a variable that is initialized at runtime",
+        "A static variable is a variable that retains its value between function calls, while a global variable does not"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "A static variable is a variable that is local to a single function and retains its value between function calls, while a global variable is a variable that is shared by all functions.",
+      "explanationWrong": "The other options are incorrect because they either confuse the definitions of static and global variables or describe them inaccurately."
+    },
+    {
+      "question": "What is the purpose of the 'extern' keyword in C?",
+      "options": [
+        "To indicate that a variable is defined in another file",
+        "To indicate that a function is defined in another file",
+        "To indicate that a variable is defined in the current file",
+        "To indicate that a function is defined in the current file"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'extern' keyword is used to inform the compiler that a variable is defined in another file, allowing the compiler to resolve references to the variable.",
+      "explanationWrong": "The other options are incorrect because they either describe the opposite of the 'extern' keyword or describe a different concept altogether."
+    },
+    {
+      "question": "What is the difference between a macro and a function in C?",
+      "options": [
+        "A macro is a block of code that is executed at runtime, while a function is a function that is expanded at compile-time",
+        "A macro is a function that is expanded at compile-time, while a function is a block of code that is executed at runtime",
+        "A macro is a function that returns a value, while a function is a function that does not return a value",
+        "A macro is a function that takes no arguments, while a function is a function that takes arguments"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "A macro is a block of code that is expanded at compile-time, while a function is a block of code that is executed at runtime.",
+      "explanationWrong": "The other options are incorrect because they either confuse the definitions of macros and functions or describe them inaccurately."
+    },
+    {
+      "question": "What is the purpose of the 'sizeof' operator in C?",
+      "options": [
+        "To get the type of a variable",
+        "To get the address of a variable",
+        "To get the value of a variable",
+        "To get the size of a variable in bytes"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'sizeof' operator is used to get the size of a variable or data type in bytes, allowing the programmer to determine the amount of memory required to store a variable.",
+      "explanationWrong": "The other options are incorrect because they either describe the purpose of a different operator or describe the 'sizeof' operator inaccurately."
+    }
+  ],
+  "C++": [
+    {
+      "question": "What is the primary purpose of the 'std::enable_if' type trait in C++?",
+      "options": [
+        "To verify if a class has a specific member function",
+        "To check if a type is a pointer or a reference",
+        "To enable or disable a function template based on a boolean condition",
+        "To determine the size of an object at compile-time"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'std::enable_if' type trait is used to selectively enable or disable a function template based on a boolean condition, which is often used in conjunction with SFINAE (Substitution Failure Is Not An Error) to control function overload resolution.",
+      "explanationWrong": "The other options are incorrect because 'std::enable_if' is not primarily used for checking pointer or reference types, determining object sizes, or verifying member functions, although there are other type traits that serve these purposes."
+    },
+    {
+      "question": "What is the difference between 'std::move' and 'std::forward' in terms of their effects on the arguments passed to them?",
+      "options": [
+        "'std::move' is used for moving objects, while 'std::forward' is used for forwarding objects",
+        "'std::move' preserves the value category of its argument, while 'std::forward' always casts its argument to an rvalue reference",
+        "'std::move' always casts its argument to an rvalue reference, while 'std::forward' preserves the value category of its argument",
+        "'std::move' and 'std::forward' are interchangeable and have the same effect"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The key difference between 'std::move' and 'std::forward' lies in how they treat their arguments. 'std::move' unconditionally casts its argument to an rvalue reference, indicating that the object can be moved from. On the other hand, 'std::forward' preserves the value category of its argument, which means it will not change whether the argument is an lvalue or an rvalue.",
+      "explanationWrong": "The other options are incorrect because they either misstate the behavior of 'std::move' and 'std::forward' or imply that they are used in contexts where their specific behaviors do not apply."
+    },
+    {
+      "question": "What is the purpose of the 'noexcept' specifier in C++?",
+      "options": [
+        "To declare a function that can only be called from within a try-catch block",
+        "To specify that a function does not throw exceptions",
+        "To handle exceptions within a function",
+        "To specify that a function may throw exceptions"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'noexcept' specifier is used to inform the compiler and other parts of the program that a function does not throw exceptions. This can help the compiler optimize the code and can also affect how exceptions are handled in the calling code.",
+      "explanationWrong": "The other options are incorrect because 'noexcept' does not indicate that a function may throw exceptions (which is the default behavior if 'noexcept' is not specified), nor is it used for handling exceptions within a function or restricting where a function can be called from."
+    },
+    {
+      "question": "What does the 'std::decay' type trait do?",
+      "options": [
+        "It has no effect on the type and is used as a placeholder",
+        "It removes cv-qualifiers and references from a type, and it also converts array and function types to pointer types",
+        "It removes cv-qualifiers from a type but keeps references, and it converts function types to pointer types",
+        "It adds cv-qualifiers to a type and converts pointer types to array types"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::decay' type trait is used to remove cv-qualifiers (const and volatile) and references from a type. Additionally, it converts array types to pointer types (pointing to the first element of the array) and function types to function pointer types. This is useful in generic programming where the type needs to be normalized for certain operations.",
+      "explanationWrong": "The other options are incorrect because they either misdescribe the effects of 'std::decay' or suggest behaviors that are opposite or unrelated to its actual purpose."
+    },
+    {
+      "question": "What is the difference between 'std::unique_ptr' and 'std::shared_ptr' in terms of ownership and lifetime management?",
+      "options": [
+        "'std::unique_ptr' manages multiple owners, while 'std::shared_ptr' manages a single owner and the object is destroyed when the owner is gone",
+        "'std::unique_ptr' manages a single owner, while 'std::shared_ptr' manages multiple owners and the object is destroyed when all owners are gone",
+        "'std::unique_ptr' is used for arrays, while 'std::shared_ptr' is used for single objects",
+        "'std::unique_ptr' and 'std::shared_ptr' are the same and can be used interchangeably"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The primary difference between 'std::unique_ptr' and 'std::shared_ptr' lies in how they manage ownership and the lifetime of the objects they point to. 'std::unique_ptr' represents exclusive ownership, meaning that the object is owned and managed by one 'std::unique_ptr' at a time, and the object is destroyed when the 'std::unique_ptr' goes out of scope. On the other hand, 'std::shared_ptr' represents shared ownership, where multiple 'std::shared_ptr' objects can own the same object, and the object is destroyed when the last 'std::shared_ptr' to it goes out of scope.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'std::unique_ptr' and 'std::shared_ptr' or suggest uses that do not align with their intended purposes."
+    },
+    {
+      "question": "What is the purpose of the 'std::addressof' function in C++?",
+      "options": [
+        "To get the value of an object",
+        "To get the address of an object, bypassing any overloaded address-of operator",
+        "To create a new object",
+        "To get the type of an object"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::addressof' function is used to obtain the actual memory address of an object, even if the object's class has overloaded the unary '&' operator. This is necessary because overloading the '&' operator can hide the true address of the object, and 'std::addressof' provides a way to bypass such overloads.",
+      "explanationWrong": "The other options are incorrect because 'std::addressof' is specifically designed to retrieve the memory address of an object, not to determine its type, value, or to create new objects."
+    },
+    {
+      "question": "What does the 'std::is_base_of' type trait check?",
+      "options": [
+        "If a type is a class type",
+        "If a type is derived from another type",
+        "If two types are the same",
+        "If a type is a base class of another type"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'std::is_base_of' type trait checks if a type is a base class of another type. It returns true if the first type is a direct or indirect base class of the second type, and false otherwise.",
+      "explanationWrong": "The other options are incorrect because 'std::is_base_of' specifically checks for the base class relationship, not the derived class relationship (which can be checked with 'std::is_derived'), nor does it check for type equality (which can be done with 'std::is_same') or if a type is a class type (which can be checked with 'std::is_class')."
+    },
+    {
+      "question": "What is the effect of the 'std::call_once' function in C++?",
+      "options": [
+        "It calls a function multiple times, with no guarantee of thread safety",
+        "It checks if a function has been called before, but does not call it",
+        "It calls a function once, even in the presence of concurrent access",
+        "It is used to declare a function that can only be called once"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'std::call_once' function is used to ensure that a particular function is called only once, even in the presence of concurrent access by multiple threads. It is typically used in conjunction with 'std::once_flag' to achieve thread-safe initialization of static variables.",
+      "explanationWrong": "The other options are incorrect because 'std::call_once' is specifically designed to guarantee that a function is called once and only once, regardless of the number of threads attempting to call it, which is essential for thread-safe initialization."
+    },
+    {
+      "question": "What does the 'std::invoke' function do in C++?",
+      "options": [
+        "It is used to declare a function that can invoke other functions",
+        "It invokes a callable object with the given arguments",
+        "It checks if an object is callable",
+        "It converts an object to a callable type"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::invoke' function is used to invoke a callable object (such as a function, function pointer, or functor) with the given arguments. It provides a uniform way to call different types of callable objects, which is particularly useful in generic programming.",
+      "explanationWrong": "The other options are incorrect because while 'std::invoke' does indeed work with callable objects, its primary purpose is to invoke them, not to check if an object is callable (which can be done with 'std::is_invocable'), convert objects to callable types, or declare functions that invoke other functions."
+    },
+    {
+      "question": "What is the purpose of the 'std::tuple' class in C++?",
+      "options": [
+        "To represent a collection of values that can be of different types",
+        "To represent a sequence of values of the same type",
+        "To represent a key-value pair",
+        "To represent a single value that can hold different types"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::tuple' class is used to represent a collection of values that can be of different types. It is a generalization of 'std::pair', allowing for more than two values to be stored together. Tuples are useful when returning multiple values from a function or when storing heterogeneous data in a single object.",
+      "explanationWrong": "The other options are incorrect because 'std::tuple' is specifically designed to hold multiple values of potentially different types, not a single value of different types (which could be achieved with 'std::variant'), a sequence of the same type (which is what 'std::vector' or arrays are for), or a key-value pair (which is what 'std::map' or 'std::pair' are used for)."
+    },
+    {
+      "question": "What is the primary purpose of the 'volatile' keyword in C++?",
+      "options": [
+        "To declare a dynamic variable",
+        "To declare a static variable",
+        "To prevent compiler optimization",
+        "To declare a constant variable"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'volatile' keyword is used to inform the compiler that a variable's value can be changed in ways not explicitly specified by the program, such as by an external device or another thread. This prevents the compiler from optimizing away accesses to the variable.",
+      "explanationWrong": "The other options are incorrect because 'volatile' does not declare a constant variable (that would be 'const'), it does not declare a static variable (that would be 'static'), and it does not declare a dynamic variable (that would be done using pointers or smart pointers)."
+    },
+    {
+      "question": "What is the difference between 'std::move' and 'std::forward' in C++?",
+      "options": [
+        "'std::move' is used for lvalue references, 'std::forward' is used for rvalue references",
+        "None of the above",
+        "'std::move' is used to transfer ownership, 'std::forward' is used to preserve the value category",
+        "'std::move' is used for rvalue references, 'std::forward' is used for lvalue references"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "'std::move' is used to transfer ownership of an object by converting an lvalue to an rvalue reference, while 'std::forward' is used to preserve the value category of an object (lvalue or rvalue) when passing it to another function.",
+      "explanationWrong": "The other options are incorrect because 'std::move' can be used with both lvalue and rvalue references, and 'std::forward' can be used with both lvalue and rvalue references as well. The key difference is that 'std::move' always produces an rvalue reference, while 'std::forward' preserves the original value category."
+    },
+    {
+      "question": "What is the purpose of the 'std::enable_if' template in C++?",
+      "options": [
+        "To enable a function template for certain types",
+        "To delay the instantiation of a function template",
+        "To select a function template based on a condition",
+        "To disable a function template for certain types"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::enable_if' template is used to enable a function template for certain types, by using SFINAE (Substitution Failure Is Not An Error) to remove the function from the overload set if the condition is not met.",
+      "explanationWrong": "The other options are incorrect because while 'std::enable_if' can be used to disable a function template for certain types by using its negation, its primary purpose is to enable a function template for certain types. It does not select a function template based on a condition, and it does not delay the instantiation of a function template."
+    },
+    {
+      "question": "What is the difference between 'std::unique_ptr' and 'std::shared_ptr' in C++?",
+      "options": [
+        "'std::unique_ptr' is a weak pointer, 'std::shared_ptr' is a strong pointer",
+        "'std::unique_ptr' is a single-owner pointer, 'std::shared_ptr' is a multi-owner pointer",
+        "None of the above",
+        "'std::unique_ptr' is a strong pointer, 'std::shared_ptr' is a weak pointer"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "'std::unique_ptr' is a single-owner pointer, meaning that it is the sole owner of the object it points to, while 'std::shared_ptr' is a multi-owner pointer, meaning that it shares ownership of the object with other 'std::shared_ptr' instances.",
+      "explanationWrong": "The other options are incorrect because 'std::unique_ptr' is a strong pointer, not a weak pointer, and 'std::shared_ptr' is also a strong pointer, not a weak pointer. The key difference is that 'std::unique_ptr' cannot be copied, while 'std::shared_ptr' can be copied and the ownership is shared among all copies."
+    },
+    {
+      "question": "What is the purpose of the 'std::decay' template in C++?",
+      "options": [
+        "To convert a type to its corresponding function type",
+        "To remove cv-qualifiers and references from a type",
+        "To convert a type to its corresponding array type",
+        "To add cv-qualifiers and references to a type"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::decay' template is used to remove cv-qualifiers (const and volatile) and references from a type, and to convert array and function types to their corresponding pointer types.",
+      "explanationWrong": "The other options are incorrect because 'std::decay' does not add cv-qualifiers and references to a type, it does not convert a type to its corresponding array type, and it does not convert a type to its corresponding function type. Its purpose is to 'decay' a type to its underlying type, removing any qualifiers and references."
+    },
+    {
+      "question": "What is the difference between 'std::vector' and 'std::array' in C++?",
+      "options": [
+        "'std::vector' is a fixed-size container, 'std::array' is a dynamic-size container",
+        "None of the above",
+        "'std::vector' is a dynamic-size container, 'std::array' is a fixed-size container",
+        "'std::vector' is a single-dimensional container, 'std::array' is a multi-dimensional container"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "'std::vector' is a dynamic-size container, meaning that its size can change at runtime, while 'std::array' is a fixed-size container, meaning that its size is fixed at compile-time.",
+      "explanationWrong": "The other options are incorrect because 'std::vector' is a dynamic-size container, not a fixed-size container, and 'std::array' is a fixed-size container, not a dynamic-size container. The key difference is that 'std::vector' can grow or shrink at runtime, while 'std::array' has a fixed size that cannot be changed."
+    },
+    {
+      "question": "What is the purpose of the 'std::conditional' template in C++?",
+      "options": [
+        "To select a type based on a condition",
+        "To select a value based on a condition",
+        "To select a function based on a condition",
+        "To select a namespace based on a condition"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::conditional' template is used to select a type based on a condition, by using a boolean value to choose between two types.",
+      "explanationWrong": "The other options are incorrect because 'std::conditional' is used to select a type, not a value, not a function, and not a namespace. Its purpose is to provide a way to make decisions about types at compile-time, based on a condition."
+    },
+    {
+      "question": "What is the difference between 'std::list' and 'std::forward_list' in C++?",
+      "options": [
+        "'std::list' is a doubly-linked list, 'std::forward_list' is a singly-linked list",
+        "'std::list' is a static list, 'std::forward_list' is a dynamic list",
+        "None of the above",
+        "'std::list' is a singly-linked list, 'std::forward_list' is a doubly-linked list"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "'std::list' is a doubly-linked list, meaning that each element points to both the previous and next elements, while 'std::forward_list' is a singly-linked list, meaning that each element only points to the next element.",
+      "explanationWrong": "The other options are incorrect because 'std::list' is a doubly-linked list, not a singly-linked list, and 'std::forward_list' is a singly-linked list, not a doubly-linked list. The key difference is that 'std::list' supports bidirectional iteration, while 'std::forward_list' only supports forward iteration."
+    },
+    {
+      "question": "What is the purpose of the 'std::is_base_of' template in C++?",
+      "options": [
+        "To check if a type is a friend class of another type",
+        "To check if a type is a nested class of another type",
+        "To check if a type is a derived class of another type",
+        "To check if a type is a base class of another type"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'std::is_base_of' template is used to check if a type is a base class of another type, by using a boolean value to indicate whether the first type is a base class of the second type.",
+      "explanationWrong": "The other options are incorrect because 'std::is_base_of' is used to check if a type is a base class, not a derived class, not a friend class, and not a nested class. Its purpose is to provide a way to check the inheritance relationship between two types at compile-time."
+    },
+    {
+      "question": "What is the difference between 'std::thread' and 'std::async' in C++?",
+      "options": [
+        "None of the above",
+        "'std::thread' is a synchronous execution mechanism, 'std::async' is an asynchronous execution mechanism",
+        "'std::thread' is a low-level execution mechanism, 'std::async' is a high-level execution mechanism",
+        "'std::thread' is an asynchronous execution mechanism, 'std::async' is a synchronous execution mechanism"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "'std::thread' is a low-level execution mechanism, meaning that it provides direct control over the creation and management of threads, while 'std::async' is a high-level execution mechanism, meaning that it provides a simpler and more abstract way to execute tasks asynchronously.",
+      "explanationWrong": "The other options are incorrect because while 'std::thread' can be used to execute tasks asynchronously, and 'std::async' is also an asynchronous execution mechanism, the key difference is that 'std::thread' requires manual management of the thread, while 'std::async' provides a more abstract and easier-to-use interface for asynchronous execution."
+    },
+    {
+      "question": "What is the primary purpose of the 'std::enable_if' type trait in C++?",
+      "options": [
+        "To check if a type is a pointer or not",
+        "To determine if a type is a class or struct",
+        "To verify if a type is a fundamental type",
+        "To enable or disable a function based on a condition"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'std::enable_if' type trait is used to selectively enable or disable a function based on a condition. This is often used in conjunction with SFINAE (Substitution Failure Is Not An Error) to control function overload resolution.",
+      "explanationWrong": "The other options are incorrect because 'std::enable_if' is not used to check if a type is a pointer, class, struct, or fundamental type. Those purposes are served by other type traits such as 'std::is_pointer', 'std::is_class', and 'std::is_fundamental'."
+    },
+    {
+      "question": "What is the difference between 'std::move' and 'std::forward' in C++?",
+      "options": [
+        "'std::move' preserves the value category of its argument, while 'std::forward' always casts to an rvalue reference",
+        "'std::move' always casts to an rvalue reference, while 'std::forward' preserves the value category of its argument",
+        "'std::move' is used for rvalue references, while 'std::forward' is used for lvalue references",
+        "'std::move' is used for lvalue references, while 'std::forward' is used for rvalue references"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The correct answer is that 'std::move' always casts to an rvalue reference, while 'std::forward' preserves the value category of its argument. This is because 'std::move' is used to explicitly convert an lvalue to an rvalue, while 'std::forward' is used to preserve the value category when forwarding arguments to another function.",
+      "explanationWrong": "The other options are incorrect because they either confuse the purpose of 'std::move' and 'std::forward' or misstate their behavior. 'std::move' does not preserve the value category, and 'std::forward' does not always cast to an rvalue reference."
+    },
+    {
+      "question": "What is the purpose of the 'noexcept' keyword in C++?",
+      "options": [
+        "To specify that a function will not throw an exception",
+        "To specify that a function may or may not throw an exception",
+        "To specify that a function may throw an exception",
+        "To specify that a function will always throw an exception"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'noexcept' keyword is used to specify that a function will not throw an exception. This can be used to inform the compiler and other developers that a function is exception-safe, and can help the compiler to optimize the function call.",
+      "explanationWrong": "The other options are incorrect because 'noexcept' does not indicate that a function may throw an exception, will always throw an exception, or may or may not throw an exception. Those meanings are either the opposite of 'noexcept' or are not specified by any keyword in C++."
+    },
+    {
+      "question": "What is the difference between a 'std::unique_ptr' and a 'std::shared_ptr' in C++?",
+      "options": [
+        "A 'std::unique_ptr' is a shared-ownership smart pointer, while a 'std::shared_ptr' is an exclusive-ownership smart pointer",
+        "A 'std::unique_ptr' is an exclusive-ownership smart pointer, while a 'std::shared_ptr' is a shared-ownership smart pointer",
+        "A 'std::unique_ptr' cannot be moved, while a 'std::shared_ptr' can be moved",
+        "A 'std::unique_ptr' can be copied, while a 'std::shared_ptr' cannot be copied"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The correct answer is that a 'std::unique_ptr' is an exclusive-ownership smart pointer, while a 'std::shared_ptr' is a shared-ownership smart pointer. This means that a 'std::unique_ptr' owns and manages another object through a pointer, and cannot be copied, while a 'std::shared_ptr' retains shared ownership of an object through a pointer, and can be copied.",
+      "explanationWrong": "The other options are incorrect because they either confuse the ownership semantics of 'std::unique_ptr' and 'std::shared_ptr', or misstate their copyability and movability. A 'std::unique_ptr' cannot be copied, but can be moved, while a 'std::shared_ptr' can be copied and moved."
+    },
+    {
+      "question": "What is the purpose of the 'std::decay' type trait in C++?",
+      "options": [
+        "To add references to a type",
+        "To remove cv-qualifiers and references from a type",
+        "To remove cv-qualifiers but preserve references",
+        "To add cv-qualifiers to a type"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::decay' type trait is used to remove cv-qualifiers (const and volatile) and references from a type, which is useful when working with function templates and type deduction.",
+      "explanationWrong": "The other options are incorrect because 'std::decay' does not add cv-qualifiers, preserve references, or add references to a type. Those purposes are not served by 'std::decay', and are instead served by other type traits or type manipulation techniques."
+    },
+    {
+      "question": "What is the difference between 'std::vector' and 'std::array' in C++?",
+      "options": [
+        "'std::vector' is a linked list, while 'std::array' is a contiguous array",
+        "'std::vector' is a dynamic-size container, while 'std::array' is a fixed-size container",
+        "'std::vector' is a fixed-size container, while 'std::array' is a dynamic-size container",
+        "'std::vector' is a contiguous array, while 'std::array' is a linked list"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The correct answer is that 'std::vector' is a dynamic-size container, while 'std::array' is a fixed-size container. This means that 'std::vector' can grow or shrink in size at runtime, while 'std::array' has a fixed size that is determined at compile-time.",
+      "explanationWrong": "The other options are incorrect because they either confuse the size semantics of 'std::vector' and 'std::array', or misstate their underlying data structures. Both 'std::vector' and 'std::array' are contiguous arrays, but 'std::vector' is dynamic-size while 'std::array' is fixed-size."
+    },
+    {
+      "question": "What is the purpose of the 'std::invoke' function in C++?",
+      "options": [
+        "To invoke a member function pointer",
+        "To invoke any callable object",
+        "To invoke a function pointer",
+        "To invoke a non-callable object"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::invoke' function is used to invoke any callable object, which can be a function pointer, member function pointer, functor, or lambda expression.",
+      "explanationWrong": "The other options are incorrect because 'std::invoke' is not limited to invoking function pointers or member function pointers, and it will not attempt to invoke non-callable objects. Instead, it provides a uniform way to invoke any callable object, regardless of its type."
+    },
+    {
+      "question": "What is the difference between 'std::list' and 'std::forward_list' in C++?",
+      "options": [
+        "'std::list' is a stack, while 'std::forward_list' is a queue",
+        "'std::list' is a doubly-linked list, while 'std::forward_list' is a singly-linked list",
+        "'std::list' is a dynamic array, while 'std::forward_list' is a linked list",
+        "'std::list' is a singly-linked list, while 'std::forward_list' is a doubly-linked list"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The correct answer is that 'std::list' is a doubly-linked list, while 'std::forward_list' is a singly-linked list. This means that 'std::list' has pointers to both the previous and next elements, while 'std::forward_list' only has a pointer to the next element.",
+      "explanationWrong": "The other options are incorrect because they either confuse the type of linked list used by 'std::list' and 'std::forward_list', or misstate their underlying data structures. Both 'std::list' and 'std::forward_list' are linked lists, but 'std::list' is doubly-linked while 'std::forward_list' is singly-linked."
+    },
+    {
+      "question": "What is the purpose of the 'std::conditional' type trait in C++?",
+      "options": [
+        "To select one of two types based on a boolean condition",
+        "To determine if a type is a class or struct",
+        "To select one of two values based on a boolean condition",
+        "To check if a type is a pointer or not"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::conditional' type trait is used to select one of two types based on a boolean condition. This is often used in conjunction with other type traits to create more complex type manipulations.",
+      "explanationWrong": "The other options are incorrect because 'std::conditional' does not select values, check if a type is a pointer, or determine if a type is a class or struct. Those purposes are served by other type traits or language features, such as the ternary operator or other type traits like 'std::is_pointer' and 'std::is_class'."
+    },
+    {
+      "question": "What is the primary purpose of the 'std::enable_if' type trait in C++?",
+      "options": [
+        "To check if a type is a pointer or a reference",
+        "To enable or disable a function template based on a boolean condition",
+        "To determine if a type is a fundamental type or a class type",
+        "To verify if a type is a template instantiation"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::enable_if' type trait is used to selectively enable or disable a function template based on a boolean condition, which is often used in conjunction with SFINAE (Substitution Failure Is Not An Error) to control function template overload resolution.",
+      "explanationWrong": "The other options are incorrect because 'std::enable_if' is not primarily used for checking pointer or reference types, determining fundamental or class types, or verifying template instantiations, although it can be used in conjunction with other type traits to achieve these goals."
+    },
+    {
+      "question": "What is the difference between 'std::move' and 'std::forward' in C++?",
+      "options": [
+        "'std::move' always casts its argument to an rvalue reference, while 'std::forward' preserves the value category of its argument",
+        "'std::move' is used for lvalue references, while 'std::forward' is used for rvalue references",
+        "'std::move' preserves the value category of its argument, while 'std::forward' always casts its argument to an rvalue reference",
+        "'std::move' is used for rvalue references, while 'std::forward' is used for lvalue references"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::move' function always casts its argument to an rvalue reference, whereas 'std::forward' preserves the value category of its argument, which means it will cast to an rvalue reference if the argument is an rvalue reference and to an lvalue reference if the argument is an lvalue reference.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'std::move' and 'std::forward' or misdescribe their behavior with respect to value categories."
+    },
+    {
+      "question": "What is the purpose of the 'noexcept' specifier in C++?",
+      "options": [
+        "To specify that a function will not throw exceptions",
+        "To specify that a function will terminate the program if an exception is thrown",
+        "To specify that a function may throw exceptions",
+        "To specify that a function may throw exceptions, but will handle them internally"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'noexcept' specifier is used to inform the compiler and other parts of the program that a function will not throw exceptions, which can help with optimization and exception handling.",
+      "explanationWrong": "The other options are incorrect because 'noexcept' does not indicate that a function may throw exceptions, nor does it imply that exceptions will be handled internally or that the program will terminate if an exception is thrown."
+    },
+    {
+      "question": "What is the difference between 'std::unique_ptr' and 'std::shared_ptr' in C++?",
+      "options": [
+        "'std::unique_ptr' is a shared pointer, while 'std::shared_ptr' is a unique pointer",
+        "'std::unique_ptr' is a reference-counted pointer, while 'std::shared_ptr' is not",
+        "'std::unique_ptr' is a weak pointer, while 'std::shared_ptr' is an owning pointer",
+        "'std::unique_ptr' is an owning pointer that exclusively owns the object, while 'std::shared_ptr' is an owning pointer that shares ownership"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'std::unique_ptr' is an owning pointer that exclusively owns the object it points to, meaning that the object is deleted when the 'std::unique_ptr' goes out of scope. On the other hand, 'std::shared_ptr' is an owning pointer that shares ownership of the object with other 'std::shared_ptr' instances, and the object is deleted when the last 'std::shared_ptr' to it goes out of scope.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'std::unique_ptr' and 'std::shared_ptr' or misdescribe their ownership semantics."
+    },
+    {
+      "question": "What is the purpose of the 'std::decay' type trait in C++?",
+      "options": [
+        "To determine if a type is a reference or a pointer",
+        "To remove cv-qualifiers and references from a type",
+        "To convert a type to its corresponding array or function type",
+        "To add cv-qualifiers to a type"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'std::decay' type trait is used to remove cv-qualifiers (const and volatile) and references from a type, which is useful in generic programming where the type of a parameter or return value needs to be normalized.",
+      "explanationWrong": "The other options are incorrect because 'std::decay' does not add cv-qualifiers, determine if a type is a reference or pointer, or convert a type to an array or function type, although other type traits like 'std::remove_reference' and 'std::remove_cv' can be used for related purposes."
+    },
+    {
+      "question": "What is the difference between 'std::vector' and 'std::array' in C++?",
+      "options": [
+        "'std::vector' is a stack, while 'std::array' is a queue",
+        "'std::vector' is a fixed-size array, while 'std::array' is a dynamic-size array",
+        "'std::vector' is a dynamic-size array, while 'std::array' is a fixed-size array",
+        "'std::vector' is a linked list, while 'std::array' is a contiguous array"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'std::vector' is a dynamic-size array, meaning its size can change at runtime, whereas 'std::array' is a fixed-size array, meaning its size is determined at compile time and cannot be changed.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'std::vector' and 'std::array' or misdescribe their underlying data structures."
+    },
+    {
+      "question": "What is the purpose of the 'std::invoke' function in C++?",
+      "options": [
+        "To invoke a constructor",
+        "To invoke a destructor",
+        "To invoke a member function pointer",
+        "To invoke a function pointer or a callable object"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'std::invoke' function is a generic way to invoke a function pointer, a callable object (like a lambda or a functor), or a pointer to member function, which simplifies the process of calling different types of callable entities.",
+      "explanationWrong": "The other options are incorrect because while 'std::invoke' can be used to invoke member functions, it is not limited to just member functions, and it does not specifically invoke constructors or destructors."
+    },
+    {
+      "question": "What is the difference between 'std::thread' and 'std::async' in C++?",
+      "options": [
+        "'std::thread' is used for synchronous execution, while 'std::async' is used for asynchronous execution",
+        "'std::thread' is used for parallel execution, while 'std::async' is used for concurrent execution",
+        "'std::thread' is a low-level threading API, while 'std::async' is a high-level asynchronous execution API",
+        "'std::thread' is used for asynchronous execution, while 'std::async' is used for synchronous execution"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The 'std::thread' is a low-level threading API that allows for manual management of threads, whereas 'std::async' is a high-level asynchronous execution API that provides a simpler way to run tasks asynchronously without directly managing threads.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'std::thread' and 'std::async' or misdescribe their usage in terms of synchronicity, parallelism, or concurrency."
+    },
+    {
+      "question": "What is the purpose of the 'std::chrono' library in C++?",
+      "options": [
+        "To provide a way to measure time intervals and durations",
+        "To provide a way to handle exceptions",
+        "To provide a way to manage memory",
+        "To provide a way to work with dates and times"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'std::chrono' library provides a way to measure time intervals and durations, which is useful for timing functions, scheduling tasks, and other applications that require precise time measurements.",
+      "explanationWrong": "The other options are incorrect because while 'std::chrono' does involve working with time-related concepts, its primary focus is on measuring time intervals and durations, not on working with dates and times, handling exceptions, or managing memory."
+    },
+    {
+      "question": "What is the difference between 'const_cast' and 'static_cast' in C++?",
+      "options": [
+        "'const_cast' is used to cast away constness, while 'static_cast' is used for all other types of casts",
+        "'const_cast' is used to cast between related classes, while 'static_cast' is used to cast between unrelated classes",
+        "'const_cast' is used for all types of casts, while 'static_cast' is used to cast away constness",
+        "'const_cast' is used to perform runtime checks, while 'static_cast' is used to perform compile-time checks"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'const_cast' is specifically used to cast away the constness (or volatility) of an object, which is useful when a function requires a non-const argument but the object being passed is const. On the other hand, 'static_cast' is a more general-purpose cast that can be used for a variety of casting operations, including casting between related classes, from void pointers, and more.",
+      "explanationWrong": "The other options are incorrect because they either confuse the roles of 'const_cast' and 'static_cast' or misdescribe their usage in terms of casting between related or unrelated classes, or performing runtime versus compile-time checks."
+    },
+    {
+      "question": "What is the implementation detail of 'std::function' and how does it handle small object optimization (SOO)?",
+      "options": [
+        "It only works with function pointers",
+        "It always allocates memory on the heap",
+        "It uses reference counting for all callables",
+        "It stores small functors locally within the object to avoid heap allocation"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "std::function typically implements Small Object Optimization (SOO) where it stores small functors or function pointers in a small local buffer within the object itself, avoiding costly dynamic memory allocations.",
+      "explanationWrong": "Option 1 is incorrect because SOO avoids heap allocation for small objects. Option 3 is incorrect as it handles any callable. Option 4 is incorrect as it typically doesn't use reference counting unless wrapping a shared resource."
+    }
+  ],
+  "Java": [
+    {
+      "question": "What is the primary purpose of the 'synchronized' keyword in Java, and how does it relate to multithreading?",
+      "options": [
+        "To increase the priority of a thread",
+        "To create a new thread",
+        "To implement the Singleton design pattern",
+        "To prevent thread interference and memory consistency errors"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'synchronized' keyword is used to prevent thread interference and memory consistency errors by locking an object, ensuring that only one thread can access it at a time.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect because 'synchronized' does not create a new thread, increase thread priority, or directly implement the Singleton pattern, although it can be used to achieve thread safety in such implementations."
+    },
+    {
+      "question": "How does Java's garbage collection mechanism handle circular references between objects?",
+      "options": [
+        "It immediately frees the memory of all objects involved in the circular reference",
+        "It uses a mark-and-sweep algorithm to detect unreachable objects, including those in circular references",
+        "It uses a reference counting algorithm to detect and break circular references",
+        "It ignores circular references, leading to memory leaks"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Java's garbage collector uses a mark-and-sweep algorithm, which starts from the roots (global variables, stack variables, etc.) and marks all reachable objects. Objects that are not reachable, even if they are part of a circular reference, are considered garbage and their memory is reclaimed.",
+      "explanationWrong": "Options 1 and 4 are incorrect because Java's garbage collector does handle circular references and does not ignore them, leading to memory leaks. Option 2 is incorrect because Java does not use reference counting for garbage collection."
+    },
+    {
+      "question": "What is the difference between '=='' and '.equals()' in Java, and when should each be used?",
+      "options": [
+        "'==' checks for reference equality, while '.equals()' checks for value equality, and '.equals()' should always be used'",
+        "'==' and '.equals()' are interchangeable and can be used in the same situations",
+        "'==' checks for value equality, while '.equals()' checks for reference equality, and '==' should always be used'",
+        "'==' checks for reference equality, while '.equals()' checks for value equality, and the choice between them depends on the context'"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "'==' in Java checks for reference equality (i.e., whether both objects point to the same memory location), while '.equals()' checks for value equality (i.e., whether the values of the two objects are equal). The choice between them depends on whether you want to check if two objects are the same instance or if they have the same value.",
+      "explanationWrong": "Options 1 and 2 are incorrect because they misstate the roles of '==' and '.equals()'. Option 4 is incorrect because '==' and '.equals()' are not interchangeable and serve different purposes."
+    },
+    {
+      "question": "What is the purpose of the 'finally' block in a try-catch-finally statement in Java?",
+      "options": [
+        "To ensure that certain code is executed regardless of whether an exception is thrown or not",
+        "To declare and initialize variables",
+        "To catch and handle exceptions",
+        "To provide an alternative execution path if an exception is not thrown"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'finally' block is used to provide code that will be executed regardless of whether an exception is thrown or not. This is typically used for cleanup actions, such as closing files or releasing system resources.",
+      "explanationWrong": "Options 1, 2, and 4 are incorrect because the 'finally' block does not catch or handle exceptions (that's what 'catch' is for), does not provide an alternative execution path (that can be achieved with 'else' in some languages, but Java does not have this construct), and is not for declaring or initializing variables."
+    },
+    {
+      "question": "How does Java's 'interface' feature support the concept of multiple inheritance?",
+      "options": [
+        "A class can extend only one interface, but an interface can extend multiple other interfaces",
+        "A class can implement multiple interfaces, and each interface can extend multiple other interfaces",
+        "Java does not support multiple inheritance through interfaces or any other means",
+        "Interfaces can extend only one other interface"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Java supports a form of multiple inheritance through interfaces. A class can implement multiple interfaces (thus inheriting the methods declared in those interfaces), and each interface can extend multiple other interfaces. This allows for a form of multiple inheritance of method declarations (though not of state).",
+      "explanationWrong": "Option 1 is incorrect because Java does support a form of multiple inheritance through interfaces. Option 2 is incorrect because an interface can extend multiple other interfaces. Option 4 is incorrect because a class can implement multiple interfaces."
+    },
+    {
+      "question": "What is the purpose of the 'volatile' keyword in Java, and how does it affect multithreaded programming?",
+      "options": [
+        "To prevent a variable from being optimized by the compiler, ensuring changes are always visible across threads",
+        "To make a variable accessible from any method in the program",
+        "To declare a variable that can be accessed by only one thread at a time",
+        "To increase the priority of a thread accessing a volatile variable"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'volatile' keyword in Java is used to mark a variable as being accessed by multiple threads. It prevents the compiler from applying optimizations that assume the variable is only accessed by a single thread, ensuring that changes to the variable are always visible to all threads.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect because 'volatile' does not limit access to a variable to a single thread, does not affect thread priority, and does not change the scope of a variable's accessibility."
+    },
+    {
+      "question": "How does Java's 'enum' feature differ from a class, and what are its primary benefits?",
+      "options": [
+        "An enum is a primitive type that cannot have methods or fields",
+        "An enum is a type of class that can have methods and fields but is limited to a fixed set of instances",
+        "An enum is an interface that can be implemented by classes",
+        "An enum is a type of abstract class that cannot be instantiated"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "A Java enum is a special type of class that represents a fixed set of constants. Unlike regular classes, enums have a fixed set of instances, which are the enum constants. Enums can have methods and fields, making them more powerful than simple constants.",
+      "explanationWrong": "Options 1, 2, and 3 are incorrect because an enum is not a primitive type, is not an interface, and is not an abstract class in the traditional sense. While an enum is a class, its primary benefits come from its ability to represent a fixed set of constants in a type-safe manner."
+    },
+    {
+      "question": "What is the difference between a 'HashMap' and a 'Hashtable' in Java, and when should each be used?",
+      "options": [
+        "A 'HashMap' is not synchronized, while a 'Hashtable' is, making 'Hashtable' suitable for multithreaded environments",
+        "A 'HashMap' is an interface, while a 'Hashtable' is a class",
+        "A 'HashMap' uses a tree structure, while a 'Hashtable' uses a hash table",
+        "A 'HashMap' is synchronized, while a 'Hashtable' is not, making 'HashMap' suitable for multithreaded environments"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The primary difference between 'HashMap' and 'Hashtable' is that 'Hashtable' is synchronized, meaning it is thread-safe, while 'HashMap' is not. This makes 'Hashtable' more suitable for multithreaded environments where the map is accessed concurrently by multiple threads.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect because 'HashMap' is not synchronized, both 'HashMap' and 'Hashtable' use a hash table for storage, and 'HashMap' is a class, not an interface."
+    },
+    {
+      "question": "What is the purpose of Java's 'assert' statement, and how does it differ from throwing an exception?",
+      "options": [
+        "The 'assert' statement is used to skip over code in production, improving performance",
+        "The 'assert' statement and exceptions are interchangeable and serve the same purpose",
+        "The 'assert' statement is used to throw exceptions in production code, while exceptions are used for debugging",
+        "The 'assert' statement is used for debugging purposes and can be disabled, while exceptions are used for production code error handling"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 'assert' statement in Java is used to let the program test if a condition is true. If the condition is false, the program will throw an AssertionError. The 'assert' statement is primarily used for debugging purposes and can be disabled when the program is deployed, making it different from exceptions which are used for error handling in production code.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect because 'assert' is not used to throw exceptions in production code, is not interchangeable with exceptions, and does not skip code to improve performance."
+    },
+    {
+      "question": "How does Java's 'ClassLoader' work, and what is its role in loading classes?",
+      "options": [
+        "The 'ClassLoader' is responsible for executing the 'main' method of a loaded class",
+        "The 'ClassLoader' loads classes from the file system and is responsible for verifying the integrity of the loaded classes",
+        "The 'ClassLoader' is used to unload classes from memory",
+        "The 'ClassLoader' generates classes at runtime based on user input"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The 'ClassLoader' in Java is responsible for loading classes into the Java Virtual Machine (JVM). It loads classes from various sources such as the file system, network, or other repositories. The 'ClassLoader' also verifies the integrity of the loaded classes, ensuring they are correctly formatted and do not violate Java's security constraints.",
+      "explanationWrong": "Options 2, 3, and 4 are incorrect because the 'ClassLoader' does not generate classes at runtime, is not responsible for executing the 'main' method (that is done by the JVM after the class is loaded), and does not unload classes from memory (though classes can be garbage collected if no longer referenced)."
+    },
+    {
+      "question": "What is the difference between 'StringBuilder' and 'StringBuffer' in Java?",
+      "options": [
+        "There is no difference",
+        "StringBuilder is thread-safe, StringBuffer is not",
+        "StringBuilder is faster but uses more memory",
+        "StringBuffer is thread-safe, StringBuilder is not"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "StringBuffer is synchronized and thus thread-safe, making it slower. StringBuilder is not synchronized and is preferred for single-threaded usage due to better performance.",
+      "explanationWrong": "Option 1 reverses the two. Option 3 and 4 are incorrect as the main difference is synchronization/thread-safety."
+    },
+    {
+      "question": "What is the purpose of 'java.util.concurrent.ConcurrentHashMap' over a synchronized 'HashMap'?",
+      "options": [
+        "It can only store primitive types",
+        "It is slower but more reliable",
+        "It uses segment-level locking (or CAS in Java 8+) to allow concurrent reads and limited concurrent writes",
+        "It locks the entire map for every operation"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "ConcurrentHashMap provides much higher concurrency by allowing multiple threads to read and write to different portions of the map simultaneously, rather than locking the whole data structure.",
+      "explanationWrong": "Option 1 describes Collections.synchronizedMap. Option 3 is incorrect as it's generally much faster. Option 4 is incorrect as it stores objects."
+    },
+    {
+      "question": "Explain the 'happens-before' relationship in the Java Memory Model.",
+      "options": [
+        "It is a relationship between nested classes",
+        "A formal guarantee that memory writes by one thread are visible to another thread",
+        "It refers to the order of lines in the source code",
+        "It describes the garbage collection cycle"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "The JMM defines 'happens-before' as a set of rules (like synchronization, volatile access) that ensure one thread sees the changes made by another thread.",
+      "explanationWrong": "Option 1 is the 'program order' but doesn't guarantee visibility. Options 3 and 4 are unrelated to memory visibility."
+    },
+    {
+      "question": "What is a 'Functional Interface' in Java 8?",
+      "options": [
+        "An interface with no methods",
+        "An interface that only contains static methods",
+        "A class used for functional programming",
+        "An interface with exactly one abstract method"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "A functional interface (like Runnable or Consumer) has exactly one abstract method and can be represented by a lambda expression or method reference.",
+      "explanationWrong": "Option 1 is a Marker Interface. Option 3 is incorrect as they must have one abstract method. Option 4 is not an interface."
+    },
+    {
+      "question": "What is the difference between 'fail-fast' and 'fail-safe' iterators in Java?",
+      "options": [
+        "Fail-fast iterators throw ConcurrentModificationException if the collection is modified during iteration",
+        "Fail-safe iterators are always slower",
+        "Fail-fast iterators use a copy of the collection",
+        "Fail-safe iterators are used for database connections only"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Fail-fast iterators (like ArrayList's) detect concurrent modifications and throw an exception. Fail-safe iterators (found in concurrent collections) work on a clone or snapshot of the collection.",
+      "explanationWrong": "The other options misdefine the terms or their specific use cases."
+    },
+    {
+      "question": "In Java Generics, what does '<? extends T>' represent?",
+      "options": [
+        "A requirement that T must implement an interface",
+        "An unknown type that is a superclass of T",
+        "An unknown type that is T or a subclass of T (Upper Bounded Wildcard)",
+        "A way to cast any object to T"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "<? extends T> is an upper bounded wildcard that allows any type that is T or inherits from T, often used for 'producer' collections (PECS: Producer Extends, Consumer Super).",
+      "explanationWrong": "Option 1 describes '<? super T>'. Option 3 and 4 are incorrect descriptions of generic wildcards."
+    },
+    {
+      "question": "What is the significance of the 'transient' keyword in Java?",
+      "options": [
+        "It makes a variable thread-safe",
+        "It is the same as the 'volatile' keyword",
+        "It prevents a variable from being serialized during object serialization",
+        "It marks a variable to be stored in the disk permanently"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "When an object is serialized, fields marked as 'transient' are ignored and not saved. They revert to their default values (null, 0, etc.) upon deserialization.",
+      "explanationWrong": "Option 1 is the opposite of the truth. Options 3 and 4 confuse transient with thread-safety keywords."
+    },
+    {
+      "question": "How does Java's 'CompletableFuture' differ from a standard 'Future'?",
+      "options": [
+        "CompletableFuture allows chaining of asynchronous tasks and manual completion",
+        "Standard Future is for parallel streams",
+        "CompletableFuture can only be used with files",
+        "Standard Future is faster"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "CompletableFuture provides a powerful functional API for piping, combining, and handling results of async computations without blocking the main thread.",
+      "explanationWrong": "Option 1 is false. Option 3 and 4 are incorrect as both are general purpose async primitives."
+    },
+    {
+      "question": "What is 'Type Erasure' in Java Generics?",
+      "options": [
+        "A memory optimization for small types",
+        "The removal of type parameters at compile time, replaced by Object or bounds",
+        "The process of deleting duplicate types in code",
+        "A runtime error when types don't match"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Java implements generics by replacing type parameters with their bounds (or Object) at compile time. This ensures backward compatibility with older JVM versions.",
+      "explanationWrong": "Option 1 and 4 are made-up concepts. Option 3 describes a ClassCastException."
+    },
+    {
+      "question": "What happens when you call 'System.gc()' in Java?",
+      "options": [
+        "It crashes the application to save memory",
+        "It provides a hint to the JVM that garbage collection should be run, but it's not guaranteed",
+        "It clears the CPU cache",
+        "It forces the JVM to immediately free all unused memory"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Calling System.gc() is merely a suggestion to the virtual machine. The JVM may choose to ignore it or delay the collection based on its own heuristics.",
+      "explanationWrong": "Option 1 is a common misconception; the JVM doesn't have to comply immediately. Options 3 and 4 are unrelated."
+    },
+    {
+      "question": "What is the result of the expression: 'Hello' + 1 + 2 in Java?",
+      "options": [
+        "Hello 3",
+        "Hello12",
+        "Hello3",
+        "Compilation Error"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Strings are concatenated from left to right. 'Hello' + 1 becomes 'Hello1', then 'Hello1' + 2 becomes 'Hello12'.",
+      "explanationWrong": "Option 1 would only happen if it were 'Hello' + (1 + 2). Option 3 is incorrect as addition is defined for strings. Option 4 is incorrect as no spaces are added."
+    },
+    {
+      "question": "What is a 'WeakReference' in Java and when would you use it?",
+      "options": [
+        "A reference that doesn't prevent its object from being reclaimed by the GC",
+        "A reference that keeps an object in memory until the program exits",
+        "A reference that can only be used once",
+        "A reference used for weak encryption"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "WeakReferences are used for caches or mappings where objects should be allowed to be garbage collected when memory is needed, even if the reference still exists.",
+      "explanationWrong": "Option 1 describes a strong reference. Options 3 and 4 are unrelated to Java reference types."
+    },
+    {
+      "question": "Explain the use of 'method references' (::) in Java.",
+      "options": [
+        "A shorthand for calling a method via a lambda expression",
+        "To access private methods from other classes",
+        "To call a method in a different thread automatically",
+        "To declare a method without implementing it"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Method references (e.g., String::length) are a more readable way to pass existing methods as functional interface implementations.",
+      "explanationWrong": "Option 1, 3, and 4 are incorrect descriptions of the double-colon syntax functionality."
+    },
+    {
+      "question": "What is the 'Diamond Problem' in the context of Java default methods?",
+      "options": [
+        "A memory leak caused by circular references",
+        "A syntax error when using four nested classes",
+        "The highest level of certification in Java",
+        "Ambiguity when a class inherits multiple default methods with the same signature from different interfaces"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Since Java 8, interfaces can have default methods. If a class implements two interfaces with the same default method name, it must override the method to resolve the ambiguity.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or unrelated to Java's inheritance model."
+    },
+    {
+      "question": "How does the 'try-with-resources' statement work?",
+      "options": [
+        "It automatically closes resources like streams that implement AutoCloseable at the end of the block",
+        "It is a faster version of the standard try-catch",
+        "It allows using external OS resources without permissions",
+        "It automatically retries a block of code if it fails"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The try-with-resources statement ensures that every resource is closed at the end of the statement, eliminating the need for manual cleanup in a 'finally' block.",
+      "explanationWrong": "Option 1 describes a retry loop. Option 4 is incorrect as it's syntax sugar for safety, not speed."
+    },
+    {
+      "question": "What is the difference between 'Checked' and 'Unchecked' exceptions in Java?",
+      "options": [
+        "Checked exceptions are handled by the CPU directly",
+        "Checked must be either caught or declared in the 'throws' clause; Unchecked do not",
+        "Unchecked exceptions are more severe than Checked",
+        "Checked exceptions only occur at compile-time"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Checked exceptions (like IOException) are verified at compile-time. Unchecked exceptions (like NullPointerException) represent programming errors and don't require mandatory handling or declaration.",
+      "explanationWrong": "Option 2 is incorrect as severity varies. Option 3 is incorrect as exceptions only occur at runtime. Option 4 is made-up."
+    },
+    {
+      "question": "What is the purpose of the 'Object.wait()' and 'Object.notify()' methods?",
+      "options": [
+        "To create a clone of the object",
+        "Inter-thread communication: waiting for a condition to be met and signaling its completion",
+        "To stop a thread for a set amount of time",
+        "To force clean the memory of an object"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "These methods allow threads to coordinate their activity on a shared resource, where one thread 'waits' for a signal and another 'notifies' when it's safe to proceed.",
+      "explanationWrong": "Option 1 describes Thread.sleep(). Option 3 and 4 are unrelated functions provided by other methods."
+    },
+    {
+      "question": "How does Java ensure type safety in a 'List<String>' at runtime?",
+      "options": [
+        "By storing the type name as a String inside the list",
+        "By checking every element during every access",
+        "It doesn't; type information is erased at runtime (Type Erasure)",
+        "By using special hardware-enforced memory segments"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Due to type erasure, the JVM treats 'List<String>' as just 'List' of Objects. Type safety is enforced by the compiler through automatic casts and checks.",
+      "explanationWrong": "The other options are common misconceptions or invented technologies."
+    },
+    {
+      "question": "What is a 'Daemon Thread' in Java?",
+      "options": [
+        "A thread that has been corrupted and stopped",
+        "A background thread that doesn't prevent the JVM from exiting when all user threads are done",
+        "A thread that handles network connections only",
+        "A thread that runs with highest priority"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Daemon threads (like GC) provide services to user threads. When all non-daemon threads finish, the JVM automatically terminates all remaining daemon threads and exits.",
+      "explanationWrong": "Option 1 and 3 are incorrect roles for daemon threads. Option 4 is for 'zombie' or 'interrupted' threads."
+    },
+    {
+      "question": "What is the 'Optional' class in Java 8 used for?",
+      "options": [
+        "To provide a type-level solution for representing optional values instead of using 'null'",
+        "To create optional methods in a class",
+        "To make a variable optional in the source code",
+        "To increase the speed of memory access"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Optional encourages developers to think about the 'null' case and provides wrapper methods (like .orElse()) to handle missing values more safely.",
+      "explanationWrong": "Option 1 and 4 are incorrect descriptions of Java syntax. Option 3 is unrelated."
+    },
+    {
+      "question": "What is the purpose of 'static' blocks in a Java class?",
+      "options": [
+        "To prevent the class from being instantiated",
+        "To initialize static variables when the class is first loaded by the ClassLoader",
+        "To initialize instance variables",
+        "To run code every time an object is created"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Static blocks are executed exactly once when the class is loaded into memory, making them ideal for complex initialization of static members.",
+      "explanationWrong": "Option 1 and 3 describe constructors or instance initializers. Option 4 is achieved with private constructors."
+    },
+    {
+      "question": "In Java, what is the 'Contract' between 'equals()' and 'hashCode()'?",
+      "options": [
+        "If two objects are equal by equals(), they must have the same hashCode()",
+        "They must return the same string value",
+        "They must both be implemented in every class",
+        "If two objects have the same hashCode(), they must be equal by equals()"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "If equals() returns true, both objects must return the same integer from hashCode(). Failure to follow this breaks hash-based collections like HashMap.",
+      "explanationWrong": "Option 1 is a one-way rule. Option 2 is false (collisions are allowed). Options 3 and 4 are not part of the contract."
+    },
+    {
+      "question": "How does the 'synchronized' keyword on a static method differ from an instance method?",
+      "options": [
+        "There is no difference",
+        "Static synchronization locks the Class object, while instance synchronization locks the object instance",
+        "Static synchronization is always faster",
+        "Static synchronization can be called from non-static contexts"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Synchronizing a static method locks the 'Class' object for that type, affecting all instances of that class. Instance synchronization only affects that specific object.",
+      "explanationWrong": "The other options are incorrect or misdescribe the scoping of monitors."
+    },
+    {
+      "question": "What is 'Autoboxing' and 'Unboxing' in Java?",
+      "options": [
+        "Automatic conversion between primitive types and their corresponding wrapper classes",
+        "A way to move objects between different memory segments",
+        "A feature of the standard IO library for binary data",
+        "Packing objects into a zip file"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Java automatically converts 'int' to 'Integer' (autoboxing) and 'Integer' to 'int' (unboxing) to make collections easier to use with primitives.",
+      "explanationWrong": "Options 1, 3, and 4 are unrelated concepts."
+    },
+    {
+      "question": "Which level of access modifier is the most restrictive in Java?",
+      "options": [
+        "Private",
+        "Public",
+        "Protected",
+        "Default (Package-private)"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The 'private' modifier limits visibility strictly to the containing class only.",
+      "explanationWrong": "The order of most to least restrictive is: Private > Default > Protected > Public."
+    },
+    {
+      "question": "What is a 'Nested' vs 'Static Nested' class in Java?",
+      "options": [
+        "Static nested classes are faster",
+        "There is no such thing as a static nested class",
+        "Nested classes can access instance members of the outer class, while static nested classes cannot",
+        "Nested classes are only used for UI components"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "A non-static nested class (Inner Class) has a secret reference to its outer class instance. A static nested class behaves like a normal top-level class packaged inside another.",
+      "explanationWrong": "The other options are incorrect descriptions of Java's inner class system."
+    },
+    {
+      "question": "What is the purpose of the 'java.lang.Reflect' package?",
+      "options": [
+        "To handle mathematical calculations",
+        "To provide mirror images of objects",
+        "To inspect and modify classes, methods, and fields at runtime",
+        "To improve code readability"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Reflection allows code to look at its own structure, allowing for powerful features like dynamic proxies, dependency injection, and automated testing.",
+      "explanationWrong": "The other options are either literal or unrelated interpretations of 'reflection'."
+    },
+    {
+      "question": "What is the 'Fork/Join Framework' in Java?",
+      "options": [
+        "A framework for handling split-screen UI",
+        "A tool for merging Git branches",
+        "A library for managing database forks",
+        "A high-level parallel processing framework using a work-stealing algorithm"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Fork/Join (used by Parallel Streams) breaks tasks into smaller sub-tasks and uses multiple threads to process them efficiently, 'stealing' work from idle threads.",
+      "explanationWrong": "Options 1, 2, and 4 are incorrect or unrelated to parallel computing."
+    },
+    {
+      "question": "How do 'Streams' in Java 8 differ from 'Collections'?",
+      "options": [
+        "Streams are only for network data",
+        "Collections are faster for everything",
+        "Streams can only be used with numbers",
+        "Collections store data; Streams process it lazily without storing it"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Collections are data structures that hold elements. Streams are pipelines that allow for declarative processing (filtering, mapping) of that data on-the-fly.",
+      "explanationWrong": "Optional 2 and 4 are too restrictive. Option 3 is false as streams can be parallelized for better speed."
+    },
+    {
+      "question": "What is the 'PermGen' (Permanent Generation) in older Java versions and what replaced it in Java 8?",
+      "options": [
+        "A security manager, replaced by Policy",
+        "A thread pool, replaced by ExecutorService",
+        "A memory area for long-lived objects, replaced by Metaspace",
+        "A specific garbage collector, replaced by G1"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "PermGen was a fixed-size memory area for class metadata. Java 8 replaced it with Metaspace, which uses native memory and can grow automatically.",
+      "explanationWrong": "Options 2, 3, and 4 identify different JVM components that were not the successor to PermGen."
+    }
+  ],
+  "Python": [
+    {
+      "question": "What is the difference between '__str__' and '__repr__' in Python and when should each be used?",
+      "options": [
+        "There is no difference between them",
+        "'__str__' is for developers, '__repr__' is for end-users",
+        "'__str__' is called by the print() function, '__repr__' is never used",
+        "'__repr__' is for developers (debugging), '__str__' is for end-users (readability)"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "__repr__ is intended to be an unambiguous representation of the object, often used for debugging. __str__ is for a 'nice' readable string representation for users.",
+      "explanationWrong": "Option 1 is reversed. Option 3 is incorrect as they serve distinct purposes. Option 4 is incorrect as __repr__ used by the interpreter and during fallback."
+    },
+    {
+      "question": "What is the result of 'bool([0])' in Python?",
+      "options": [
+        "True",
+        "None",
+        "TypeError",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "A non-empty list is always truthy in Python, even if its only element is a falsy value like 0.",
+      "explanationWrong": "Option 2 is incorrect because the list is not empty. Option 3 and 4 are unrelated types."
+    },
+    {
+      "question": "In Python, how does 'global' keyword differ from 'nonlocal'?",
+      "options": [
+        "Global targets the module-level scope, nonlocal targets the nearest enclosing scope that is not global",
+        "Global is for global scope, nonlocal is for any scope",
+        "They are interchangeable",
+        "Global is for classes, nonlocal is for functions"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "'global' allows modification of variables at the module level. 'nonlocal' allows modification of variables in an outer (but non-global) function scope, typically used in closures.",
+      "explanationWrong": "Option 1 is too vague. Options 3 and 4 are incorrect descriptions of their technical application."
+    },
+    {
+      "question": "What is a 'decorator' in Python and how does it utilize closures?",
+      "options": [
+        "A function that takes another function and extends its behavior without explicitly modifying it",
+        "A tool for visual GUI design",
+        "A way to change the variable name at runtime",
+        "A specific type of class used for data storage"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Decorators wrap another function, returning a new function (a closure) that adds logic before or after the original call.",
+      "explanationWrong": "Option 1, 3, and 4 are incorrect descriptions of decorators."
+    },
+    {
+      "question": "What is the time complexity of a dictionary lookup in Python in the average case?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Python dictionaries use hash tables, which provide constant time complexity O(1) for lookups on average.",
+      "explanationWrong": "Option 2 is for binary search trees. Option 3 is for linear search. Option 4 is for sorting."
+    },
+    {
+      "question": "Explain the Python 'GIL' (Global Interpreter Lock).",
+      "options": [
+        "A security feature that prevents access to the root directory",
+        "A performance optimization for single-threaded code",
+        "A lock that prevents multiple Python processes from running at once",
+        "A mutex that protects access to Python objects, preventing multiple native threads from executing Python bytecodes at once"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The GIL ensures only one thread executes Python bytecode at a time, which simplifies memory management but limits the performance of multi-threaded, CPU-bound tasks.",
+      "explanationWrong": "Option 1 is incorrect as multiple processes can run. Options 3 and 4 misdescribe its implementation and purpose."
+    },
+    {
+      "question": "What are 'Meta Classes' in Python used for?",
+      "options": [
+        "To inherit from multiple parents",
+        "To describe the metadata of a file",
+        "To define the behavior of other classes (classes that create classes)",
+        "To optimize class memory usage"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Meta classes are the 'classes of classes'. They allow you to control how classes themselves are created and initialized.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or only tangentially related to metaclass functionality."
+    },
+    {
+      "question": "How does 'yield' differ from 'return' in a function?",
+      "options": [
+        "Yield is only used for exceptions",
+        "Return can only return one value, yield can return many at once",
+        "Return gives back a value and ends the function; yield gives back a value and suspends the function (creating a generator)",
+        "Yield is faster than return"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Yield turns a function into a generator, allowing it to produce a sequence of values over time while maintaining its state between calls.",
+      "explanationWrong": "Option 2 is subjective. Option 3 is incorrect as yield produces values sequentially. Option 4 is unrelated."
+    },
+    {
+      "question": "What is the purpose of 'itertools' in Python?",
+      "options": [
+        "To provide tools for web scraping",
+        "To manage database connections",
+        "A collection of tools for efficient handling of iterators and loops",
+        "To implement deep learning algorithms"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The itertools module provides a set of fast, memory-efficient tools for creating and manipulating iterators (like permutations, combinations, etc.).",
+      "explanationWrong": "Options 1, 3, and 4 are not the focus of the itertools library."
+    },
+    {
+      "question": "What happens when you use 'shallow copy' vs 'deep copy' with nested lists?",
+      "options": [
+        "Deep copy is faster",
+        "Shallow copy is only for dictionaries",
+        "There is no difference for nested lists",
+        "Shallow copy creates a new list with references to the original nested objects; deep copy creates a new list with brand new copies of all nested objects"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Shallow copy only copies the outer container. Changes to nested objects in a shallow copy will affect the original. Deep copy recursively copies everything.",
+      "explanationWrong": "Option 2 is false. Option 3 is false as both apply to any mutable object. Option 4 is usually the opposite (deep copy is slower)."
+    },
+    {
+      "question": "What is the result of '1.1 + 2.2 == 3.3' in Python?",
+      "options": [
+        "True",
+        "False",
+        "TypeError",
+        "None"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Floating point precision issues (IEEE 754) mean that 1.1 + 2.2 is approximately 3.3000000000000003, which is not exactly equal to 3.3.",
+      "explanationWrong": "Option 1 is a common trap. Options 3 and 4 are unrelated."
+    },
+    {
+      "question": "What is 'monkey patching' in Python?",
+      "options": [
+        "A technique for animal behavior research",
+        "Dynamically modifying a class or module at runtime",
+        "Using monkey-themed icons in the UI",
+        "A way to fix hardware errors"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Monkey patching allows you to override or extend behaviors of existing libraries at runtime without modifying their source code files.",
+      "explanationWrong": "Options 1, 3, and 4 are unrelated or literal interpretations of the term."
+    },
+    {
+      "question": "Explain 'is' vs '==' in Python.",
+      "options": [
+        "'is' checks for value equality, '==' checks for identity",
+        "'is' is for strings only",
+        "They are exactly the same",
+        "'is' checks for identity (same memory address), '==' checks for value equality"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Identity (is) ensures both variables point to the same object. Equality (==) checks if the data inside them matches.",
+      "explanationWrong": "Option 1 is reversed. Options 3 and 4 are incorrect."
+    },
+    {
+      "question": "What is the purpose of the 'args' and 'kwargs' in function definitions?",
+      "options": [
+        "To handle file paths",
+        "To allow a function to accept a variable number of positional (args) and keyword (kwargs) arguments",
+        "To optimize database queries",
+        "To name different variables"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "They provide flexibility by allowing functions to receive any number of extra arguments, which are packed into a tuple (args) or a dictionary (kwargs).",
+      "explanationWrong": "Options 1, 3, and 4 do not describe the functionality of these syntax elements."
+    },
+    {
+      "question": "Which of these is TRUE about Python's 'memory management'?",
+      "options": [
+        "Python uses reference counting as the primary mechanism, supplemented by a cyclic garbage collector",
+        "Python requires manual malloc/free calls",
+        "Python only uses generational garbage collection",
+        "Memory is never freed until the program closes"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "References are counted to free memory immediately when an object is no longer used, while a background collector handles reference cycles that simple counting misses.",
+      "explanationWrong": "Option 2 describes C/C++. Option 3 is false. Option 4 is only partially true (it's the supplement, not the primary)."
+    },
+    {
+      "question": "What is a 'context manager' in Python?",
+      "options": [
+        "An object that defines the runtime context to be established when executing a 'with' statement",
+        "A tool for managing user contexts in a web app",
+        "A class that handles local variables",
+        "A global variable manager"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Context managers (using __enter__ and __exit__ methods) automate setup and teardown, such as opening and reliably closing a file.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or vague descriptions."
+    },
+    {
+      "question": "What is 'list comprehension' and why is it used?",
+      "options": [
+        "A concise way to create lists from existing iterables, often preferred for readability and speed",
+        "A way to describe a list in plain English",
+        "A feature for compressing lists in memory",
+        "A tool for searching items in a list"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "List comprehension provides a one-line syntax [expression for item in iterable if condition] that is often faster than a standard for-loop with .append().",
+      "explanationWrong": "Option 1, 3, and 4 are incorrect descriptions of list comprehension."
+    },
+    {
+      "question": "In Python 3, what is the 'Walrus Operator' (:=)?",
+      "options": [
+        "An operator for dividing large numbers",
+        "Assignment expression: assigns a value to a variable as part of a larger expression",
+        "A tool for sea-life research",
+        "A new way to define classes"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Introduced in Python 3.8, it allows you to assign a value to a variable and return that value in the same expression, reducing redundancy in loops or conditionals.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or unrelated."
+    },
+    {
+      "question": "Explain 'MRO' (Method Resolution Order) in Python.",
+      "options": [
+        "The order in which Python searches for a method in a class hierarchy (C3 Linearization)",
+        "A way to sort methods by name",
+        "A debugger tool for methods",
+        "The order in which methods are written in a class"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "MRO determines where Python looks for a method when multiple inheritance is involved, resolving conflicts in a deterministic way.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions of MRO."
+    },
+    {
+      "question": "What is the difference between 'pickle' and 'json' modules?",
+      "options": [
+        "JSON can store complex Python-specific objects better than Pickle",
+        "Pickle is for Python-specific objects (preserving types); JSON is a cross-language standard (plain text)",
+        "Pickle is faster but less secure",
+        "There is no difference"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Pickle is powerful but can be unsafe as it can execute arbitrary code on load. JSON is standard, safe, and readable by almost any programming language.",
+      "explanationWrong": "Option 2 is partially true but safety is the primary distinction. Option 3 is false. Option 4 is the opposite of reality."
+    },
+    {
+      "question": "What is the difference between 'thread' and 'process' in Python for parallelism?",
+      "options": [
+        "Threads share memory; processes have separate memory spaces",
+        "Processes share memory; threads have separate memory spaces",
+        "Processes are only for network tasks",
+        "Threads are faster for CPU-bound tasks in Python"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Due to the GIL, threads are best for IO-bound tasks. Processes (using multiprocessing) are required for true parallelism in CPU-bound tasks as each process has its own GIL.",
+      "explanationWrong": "Option 1 is the fundamental OS difference. Option 2 is reversed. Option 3 is false due to the GIL. Option 4 is too restrictive."
+    },
+    {
+      "question": "What is 'dynamic typing' in Python?",
+      "options": [
+        "A method for fast memory allocation",
+        "The type of a variable is determined at runtime, not at compile time",
+        "A feature for creating dynamic UIs",
+        "A way to change variable names at runtime"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "In Python, you don't declare types. A variable can point to an integer and later to a string; the interpreter checks types only when code is executed.",
+      "explanationWrong": "The other options are incorrect or unrelated to the concept of dynamic typing."
+    },
+    {
+      "question": "How do you achieve 'private' members in a Python class?",
+      "options": [
+        "By using the 'private' keyword",
+        "By using a double underscore (__) prefix (name mangling)",
+        "It is not possible in Python",
+        "By using the '@private' decorator"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Double underscore prefix triggers name mangling, making the attribute harder (but not impossible) to access from outside the class.",
+      "explanationWrong": "Option 1 and 3 are for other languages (like Java/TypeScript). Option 4 is partially true in spirit but technically false."
+    },
+    {
+      "question": "What is the result of 'lambda x, y: x + y'?",
+      "options": [
+        "A name of a function",
+        "The sum of x and y immediately",
+        "An anonymous function object",
+        "A syntax error"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Lambda expressions create small, anonymous inline functions that can be used wherever a function object is required.",
+      "explanationWrong": "Option 1 is incorrect as they are anonymous. Option 4 would only be true if the lambda were called."
+    },
+    {
+      "question": "What is the purpose of 'pip' in Python?",
+      "options": [
+        "To debug Python scripts",
+        "To create virtual environments",
+        "To compile Python code",
+        "The standard package manager for installing and managing Python libraries"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Pip (Pip Installs Packages) connects to the Python Package Index (PyPI) to download and install third-party libraries.",
+      "explanationWrong": "Options 1, 3, and 4 are handled by other tools like compiler, pdb, or venv."
+    },
+    {
+      "question": "What is 'Slicing' in Python?",
+      "options": [
+        "A technique for extracting a range of items from an iterable using [start:stop:step]",
+        "A way to delete items from a list",
+        "A method for dividing numbers",
+        "A tool for visual code layout"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Slicing is a powerful syntax for creating sub-sequences (lists, strings, tuples) without manual loops.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or unrelated to the slicing feature."
+    },
+    {
+      "question": "What is the difference between 'tuple' and 'list'?",
+      "options": [
+        "Tuples can only store numbers",
+        "Tuples are mutable, lists are immutable",
+        "Lists are mutable, tuples are immutable",
+        "Lists are faster for lookup"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Lists can be modified after creation (.append, .pop). Tuples are fixed once created, making them safer and slightly more memory-efficient.",
+      "explanationWrong": "Option 1 is reversed. Options 3 and 4 are incorrect."
+    },
+    {
+      "question": "Explain 'duck typing' in Python.",
+      "options": [
+        "A way to handle errors in loops",
+        "A library for mimicking duck sounds",
+        "If an object walks like a duck and quacks like a duck, it is treated as a duck (focus on behavior over type)",
+        "A strict type checking system"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Duck typing means Python checks for the presence of methods/attributes at runtime rather than checking the inheritance hierarchy.",
+      "explanationWrong": "Option 1 is a joke. Option 3 is the opposite of duck typing. Option 4 is unrelated."
+    },
+    {
+      "question": "What is the purpose of 'sys.path'?",
+      "options": [
+        "To store the path to the system binary",
+        "A list of directories that Python searches for modules when an import statement is executed",
+        "To handle file deletions",
+        "To optimize CPU pathing"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "When you import a module, Python looks through the directories listed in sys.path in order until it finds a match.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions of sys.path's role."
+    },
+    {
+      "question": "What is a 'generator expression'?",
+      "options": [
+        "A way to generate random numbers",
+        "A new type of class for data generation",
+        "A concise syntax (like list comprehension) that returns a generator object instead of a list",
+        "An expression for creating regular expressions"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Generator expressions use parentheses () and are memory-efficient as they produce values one-at-a-time (lazy evaluation).",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions."
+    },
+    {
+      "question": "What is the 'super()' function used for?",
+      "options": [
+        "To call a method with higher priority",
+        "To optimize function calls",
+        "To make a variable globally accessible",
+        "To return a proxy object that delegates method calls to a parent or sibling class"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "super() is essential in multiple inheritance to ensure the Method Resolution Order (MRO) is followed correctly when calling parent methods.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or vague."
+    },
+    {
+      "question": "How do you handle multiple exceptions in a single 'except' block?",
+      "options": [
+        "It is not possible to handle multiple in one block",
+        "By using multiple 'except' keywords",
+        "By using the 'or' keyword",
+        "By providing a tuple of exceptions: except (ErrorA, ErrorB):"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Using a tuple allows one block of code to handle several distinct types of errors, reducing redundancy.",
+      "explanationWrong": "Option 1 is valid but uses multiple blocks. Option 3 is incorrect syntax. Option 4 is false."
+    },
+    {
+      "question": "What is the purpose of 'dir()' function?",
+      "options": [
+        "To delete a directory",
+        "To list the attributes and methods of an object",
+        "To direct the program flow",
+        "To change the current working directory"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "dir() is a powerful inspection tool that returns a sorted list of names representing the attributes of the passed object.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or handled by modules like os."
+    },
+    {
+      "question": "Explain 'namespaces' in Python.",
+      "options": [
+        "A way to organize files on the disk",
+        "A mapping from names to objects, ensuring names are unique within a specific scope",
+        "An optimization for string storage",
+        "A name given to a virtual machine"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Namespaces (local, global, built-in) prevent name collisions by keeping track of which objects are tied to which names throughout the code structure.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions."
+    },
+    {
+      "question": "What is the difference between 'remove()', 'pop()', and 'del' for lists?",
+      "options": [
+        "del is only for dictionaries",
+        "pop() only works for the last item",
+        "remove() deletes by value; pop() deletes by index and returns the item; del deletes by index or slice",
+        "They are all the same"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "remove() looks for the first occurrence of a value. pop() takes an index (default -1) and returns what it removed. del is a generic deletion statement.",
+      "explanationWrong": "Option 2 is false. Option 3 is false (pop takes an optional index). Option 4 is false."
+    },
+    {
+      "question": "What is the purpose of the '__init__.py' file in a directory?",
+      "options": [
+        "To mark a directory as a Python package",
+        "To store the program's starting point",
+        "To define the class constructor",
+        "To initialize the hardware"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Presence of __init__.py allows you to import modules from that directory using dot notation (e.g., package.module).",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect roles for this file."
+    },
+    {
+      "question": "What is 'currying' in Python and how is it implemented?",
+      "options": [
+        "A technique of converting a function that takes multiple arguments into a sequence of functions that each take a single argument",
+        "A way to handle exceptions in nested loops",
+        "A method for sorting lists by color",
+        "A technique for optimizing memory allocation"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Currying can be implemented using closures or functools.partial to create specialized functions from more general ones.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions."
+    },
+    {
+      "question": "What is a 'WeakRef' in Python?",
+      "options": [
+        "A reference to a small object",
+        "A reference that is easy to break",
+        "A reference that does not prevent an object from being garbage collected",
+        "A deprecated way of referencing variables"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Weak references (via the weakref module) are useful for caches or large objects to avoid circular references keeping memory full.",
+      "explanationWrong": "Option 1 is a literal interpretation. Options 3 and 4 are incorrect."
+    },
+    {
+      "question": "Explain 'Enumerate' in Python loops.",
+      "options": [
+        "To count the number of variables",
+        "To convert a list into a set",
+        "To loop over an iterable while keeping track of the current item's index",
+        "To skip every second item in a loop"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "enumerate(iterable, start=0) returns an iterator yielding pairs of (index, value), which is cleaner than manual counter management.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions of enumerate."
+    },
+    {
+      "question": "What is 'f-strings' and why are they preferred over '.format()'?",
+      "options": [
+        "They use less memory than normal strings",
+        "Strings only for file handling",
+        "Functional strings for math operations",
+        "Formatted string literals (f'...') that are more readable and faster than older formatting methods"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Introduced in Python 3.6, f-strings allow direct expression embedding and are evaluated at runtime, making them the modern standard for string interpolation.",
+      "explanationWrong": "Option 1 is a guess based on the name. Options 3 and 4 are incorrect."
+    }
+  ],
+  "DSA": [
+    {
+      "question": "What is the time complexity of building a heap from an unsorted array of 'n' elements?",
+      "options": [
+        "O(log n)",
+        "O(n^2)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "While inserting one element takes O(log n), the Floyd's Build-Heap algorithm can build the entire heap in O(n) time by processing from the bottom up.",
+      "explanationWrong": "Option 2 is a common mistake based on repeated insertion. Options 3 and 4 are mathematically incorrect for this operation."
+    },
+    {
+      "question": "In a Red-Black Tree, what is the maximum height of a tree with 'n' nodes?",
+      "options": [
+        "2 log(n + 1)",
+        "sqrt(n)",
+        "n",
+        "log n"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Red-Black trees are approximately balanced, guaranteeing that the height is logarithmic. Specifically, it never exceeds 2 * log2(n+1).",
+      "explanationWrong": "Option 2 is for a perfectly balanced tree. Option 3 is for a degenerate linked list. Option 4 is an unrelated mathematical term."
+    },
+    {
+      "question": "Which sorting algorithm has the best worst-case time complexity?",
+      "options": [
+        "Merge Sort",
+        "Selection Sort",
+        "Bubble Sort",
+        "Quick Sort"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Merge Sort is guaranteed O(n log n) in the worst case. Quick Sort can degrade to O(n^2) if the pivot is poorly chosen.",
+      "explanationWrong": "Option 1 is O(n^2) worst-case. Options 3 and 4 are O(n^2) in almost all cases."
+    },
+    {
+      "question": "What is the primary advantage of a B+ Tree over a B-Tree in database indexing?",
+      "options": [
+        "B+ Trees use less RAM",
+        "B+ Trees are only for binary data",
+        "B+ Trees have all data in leaf nodes and leaf nodes are linked, allowing efficient range queries",
+        "B+ Trees are smaller"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "In B+ Trees, internal nodes only store keys (increasing fan-out), and the linked leaf nodes allow for extremely fast sequential access for range scans.",
+      "explanationWrong": "Options 1 and 3 are generally false. Option 4 is an incorrect restriction."
+    },
+    {
+      "question": "What is the purpose of 'Dynamic Programming' compared to simple recursion?",
+      "options": [
+        "To make the code look more professional",
+        "To avoid redundant calculations by storing results of subproblems (memoization/tabulation)",
+        "To use more memory",
+        "To allow multi-threaded recursion"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "DP optimizes recursive algorithms with overlapping subproblems, reducing exponential time complexity O(2^n) to polynomial time O(n) or O(n^2).",
+      "explanationWrong": "Option 1 is subjective. Option 3 is a side effect, not the purpose. Option 4 is unrelated to DP's core concept."
+    },
+    {
+      "question": "What is the 'Amortized' time complexity of appending to a dynamic array (like std::vector or list in Python)?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(log n)",
+        "O(f(n))"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "While an individual append might take O(n) when a resize is triggered, the cost averaged over many operations is O(1) because resizes happen infrequently (geometric expansion).",
+      "explanationWrong": "Option 2 is the worst-case cost, not amortized. Options 3 and 4 are mathematically incorrect."
+    },
+    {
+      "question": "In Dijkstra's algorithm, why are negative edge weights not allowed?",
+      "options": [
+        "It makes the priority queue crash",
+        "The greedy assumption fails as a shorter path could be found later via a negative edge",
+        "Because distance cannot be negative in geometry",
+        "It is allowed in modern versions"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Dijkstra assumes that once a node is visited, its shortest path is found. Negative edges can invalidate this, requiring Bellman-Ford or SPFA instead.",
+      "explanationWrong": "Option 1 is a literal interpretation. Option 3 is a software bug, not an algorithmic limitation. Option 4 is false."
+    },
+    {
+      "question": "What is a 'Trie' data structure primarily used for?",
+      "options": [
+        "Storing graph edges",
+        "Sorting numbers",
+        "Fast retrieval of keys in a large dataset of strings (e.g., autocomplete)",
+        "Compressing images"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Tries (prefix trees) allow for O(L) lookup where L is the length of the string, making them ideal for dictionary-like operations and prefix matching.",
+      "explanationWrong": "Options 1, 3, and 4 are not the primary use cases for Tries."
+    },
+    {
+      "question": "What is the difference between BFS and DFS in terms of memory usage?",
+      "options": [
+        "BFS uses more memory for wide trees; DFS uses more for deep trees",
+        "DFS always uses more memory",
+        "They use the same amount of memory",
+        "BFS always uses more memory"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "BFS memory depends on the width (queue), while DFS memory depends on the depth (stack). In a very wide tree, BFS can be much heavier.",
+      "explanationWrong": "Options 1 and 2 are generalizations that don't consider tree topology. Option 4 is false."
+    },
+    {
+      "question": "What is the time complexity of searching in a Hash Table with a poor hash function (all keys collide)?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "In the case of perfect collisions, the hash table degrades into a linked list, requiring a linear scan for every lookup.",
+      "explanationWrong": "Option 1 is the average case. Option 2 applies to balanced trees. Option 4 is for nested loops."
+    },
+    {
+      "question": "Which data structure is used to implement a 'Priority Queue' efficiently?",
+      "options": [
+        "Linked List",
+        "Queue",
+        "Binary Heap",
+        "Stack"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Binary Heaps allow both insertion and 'extract-max/min' in O(log n) time, which is the standard implementation for priority queues.",
+      "explanationWrong": "Options 1 and 2 are FIFO/LIFO. Option 4 is O(n) for either insertion (sorted) or extraction (unsorted)."
+    },
+    {
+      "question": "What is the 'Floyd-Warshall' algorithm used for?",
+      "options": [
+        "Single-source shortest path",
+        "Minimum Spanning Tree",
+        "Topological Sorting",
+        "All-pairs shortest path"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Floyd-Warshall uses a DP approach to find the shortest paths between all pairs of vertices in a weighted graph in O(V^3) time.",
+      "explanationWrong": "Option 1 is for Dijkstra/Bellman-Ford. Option 3 is for Prim/Kruskal. Option 4 is for DFS-based ordering."
+    },
+    {
+      "question": "In an AVL tree, what is the maximum allowed difference between heights of left and right subtrees?",
+      "options": [
+        "1",
+        "0",
+        "Log n",
+        "2"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "AVL trees are strictly balanced; the balance factor must be -1, 0, or 1. If it deviates, a rotation is performed.",
+      "explanationWrong": "Option 1 is for a perfectly balanced tree (rare). Option 3 is allowed in Red-Black trees but not AVL. Option 4 is unrelated."
+    },
+    {
+      "question": "What is a 'Segment Tree' used for?",
+      "options": [
+        "Implementing a file system",
+        "Sorting segments of a string",
+        "Dividing a large array into small segments",
+        "Efficient range queries (sum, min, max) and range updates in O(log n) time"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Segment trees precalculate information about ranges of an array, allowing for logarithmic time operations that would otherwise take linear time.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or too broad."
+    },
+    {
+      "question": "What is the primary difference between Kruskal's and Prim's algorithms?",
+      "options": [
+        "Kruskal's builds the MST by adding edges; Prim's builds it by adding vertices",
+        "Kruskal's is for paths; Prim's is for cycles",
+        "Prim's is faster for sparse graphs",
+        "There is no difference"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Kruskal's uses a Disjoint Set Union (DSU) to add the smallest edges without cycles. Prim's grows a single component from a starting vertex.",
+      "explanationWrong": "Option 1 is incorrect. Option 3: Kruskal's is often better for sparse graphs. Option 4 is false."
+    },
+    {
+      "question": "What is the 'Traveling Salesperson Problem' (TSP) and its complexity class?",
+      "options": [
+        "A sorting problem; P",
+        "A networking algorithm; O(n^2)",
+        "Finding the shortest path between 2 cities; O(n log n)",
+        "Finding the shortest cycle visiting all cities exactly once; NP-Hard"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "TSP is a classic optimization problem. There is no known polynomial-time solution for it, and it is a cornerstone of complexity theory.",
+      "explanationWrong": "Options 1, 3, and 4 fundamentally underestimate the difficulty of TSP."
+    },
+    {
+      "question": "What is a 'Circular Queue' and why is it useful?",
+      "options": [
+        "A queue that never ends",
+        "A queue for circular objects",
+        "A queue that connects front and back to reuse space after deletions",
+        "A queue that sorts items automatically"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "In a linear array-based queue, deletions leave empty space at the front. A circular queue wraps indices to maximize memory utilization.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or fanciful descriptions."
+    },
+    {
+      "question": "What is the 'Master Theorem' used for?",
+      "options": [
+        "To quickly determine the Big O complexity of many divide-and-conquer recurrences",
+        "To calculate the total memory sum",
+        "To find the master node in a cluster",
+        "To solve linear equations"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The Master Theorem provides a cookbook solution for recurrences of the form T(n) = aT(n/b) + f(n).",
+      "explanationWrong": "Options 1, 3, and 4 are unrelated to algorithmic analysis."
+    },
+    {
+      "question": "What is an 'In-place' sorting algorithm?",
+      "options": [
+        "An algorithm that sorts data in the same order it was received",
+        "An algorithm that only works on stationary data",
+        "An algorithm that uses only a constant amount O(1) of extra memory space",
+        "A fast sorting algorithm"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "In-place algorithms (like QuickSort or HeapSort) modify the input array directly and don't require auxiliary data structures of size O(n).",
+      "explanationWrong": "Option 1 is literal. Option 3 describes a 'Stable' sort. Option 4 is too vague."
+    },
+    {
+      "question": "What is 'Topological Sort' in a Directed Acyclic Graph (DAG)?",
+      "options": [
+        "A way to sort nodes in a circle",
+        "Sorting nodes by their value",
+        "A linear ordering of vertices such that for every directed edge uv, vertex u comes before v",
+        "A method for finding the largest node"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Topological sort is used for task scheduling, where some tasks must be completed before others (dependencies).",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions of topological ordering."
+    },
+    {
+      "question": "What is the difference between a 'B-Tree' and an 'R-Tree'?",
+      "options": [
+        "B-Trees are for 1D data; R-Trees are for spatial (multi-dimensional) data",
+        "There is no difference",
+        "R-Trees are faster",
+        "B-Trees are only for strings"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "R-Trees (Rectangle Trees) are used for spatial indexing (like map coordinates), while B-Trees are optimized for sorting and searching one-dimensional keys.",
+      "explanationWrong": "Options 1 and 2 are generalizations. Option 3 is false as B-Trees handle any comparable data."
+    },
+    {
+      "question": "Explain 'Huffman Coding' and its common usage.",
+      "options": [
+        "A greedy algorithm for lossless data compression using variable-length codes",
+        "A way to sort characters",
+        "A method for encrypting data",
+        "A way to hash passwords"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Huffman coding assigns shorter bit strings to more frequent characters, minimizing the total number of bits required to represent a message.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect descriptions of Huffman's primary purpose."
+    },
+    {
+      "question": "What is a 'Suffix Tree' and how does it relate to string matching?",
+      "options": [
+        "A way to reverse a string",
+        "A tree for botanical research",
+        "A tree that stores suffixes of a string, allowing pattern matching in O(m) time",
+        "A tool for sorting words"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Once a suffix tree is built for a text, any pattern of length 'm' can be found in time proportional only to the pattern length, not the text length.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or superficial."
+    },
+    {
+      "question": "What is the 'Longest Common Subsequence' (LCS) problem and its standard DP complexity?",
+      "options": [
+        "A sorting problem; O(n log n)",
+        "Finding segments of strings; O(n)",
+        "Finding the longest sequence that appears in both strings in the same relative order; O(n*m)",
+        "A search problem; O(log n)"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "The LCS problem is solved using a 2D table in DP, taking time and space proportional to the product of the lengths of the two strings.",
+      "explanationWrong": "Options 1, 3, and 4 list incorrect complexities or problem definitions."
+    },
+    {
+      "question": "What is a 'Disjoint Set Union' (DSU) and its primary operations?",
+      "options": [
+        "A way to delete datasets",
+        "A library for database joins",
+        "A data structure that tracks elements partitioned into disjoint sets, offering Find and Union operations",
+        "A method for merging lists"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "DSU (with path compression and union by rank) provides near-constant time operations, making it ideal for Kruskal's algorithm and connectivity problems.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or misleading."
+    },
+    {
+      "question": "Explain 'Heapsort' vs 'Quicksort' in terms of stability and memory.",
+      "options": [
+        "Quicksort is always faster than Heapsort",
+        "Heapsort is stable; Quicksort is not",
+        "Heapsort uses O(n) memory",
+        "Both are unstable; Heapsort is O(1) extra space; Quicksort is O(log n) extra space (stack)"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Both algorithms are generally unstable. Heapsort uses the array itself as a heap (O(1) space). Quicksort requires stack space for recursion (O(log n) average).",
+      "explanationWrong": "Option 1 is false. Option 3 is usually true but not always. Option 4 is false."
+    },
+    {
+      "question": "What is the complexity of 'Binary Search' on a sorted linked list?",
+      "options": [
+        "O(1)",
+        "O(n log n)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Binary search requires fast random access to the middle element. Since linked lists only allow sequential access, jumping to the middle takes linear time, negating the benefit.",
+      "explanationWrong": "Option 1 is a common trap (it only applies to arrays/vectors). Options 3 and 4 are incorrect."
+    },
+    {
+      "question": "What is a 'Bloom Filter' and what are its potential errors?",
+      "options": [
+        "A way to sort large files",
+        "A space-efficient probabilistic data structure that can have false positives but never false negatives",
+        "A hash table that never has collisions",
+        "A filter for photos"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Bloom filters tell you either 'possibly in set' or 'definitely not in set'. They are used in web browsers and databases to avoid expensive lookups for non-existent keys.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or misinformed."
+    },
+    {
+      "question": "What is 'memoization' in DP?",
+      "options": [
+        "A bottom-up approach using an array",
+        "A way to memorize code",
+        "A tool for visual memory debugging",
+        "A top-down approach where results of expensive function calls are cached"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "Memoization typically uses a dictionary or array to store results as they are computed during a recursive traversal.",
+      "explanationWrong": "Option 2 describes 'Tabulation'. Options 1 and 4 are literal interpretations."
+    },
+    {
+      "question": "What is the 'Knapsack Problem' and its common DP solution complexity?",
+      "options": [
+        "A pathfinding problem; O(V+E)",
+        "A searching problem; O(log n)",
+        "A sorting problem; O(n log n)",
+        "A packing problem; O(n*W) where W is capacity (Pseudo-polynomial)"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "The 0/1 Knapsack problem is NP-Complete, but with DP we can solve it in O(nW) time, which depends on the numeric value of the capacity.",
+      "explanationWrong": "Options 1, 3, and 4 list incorrect types or complexities."
+    },
+    {
+      "question": "What is the difference between a 'Directed Acyclic Graph' (DAG) and a 'Tree'?",
+      "options": [
+        "There is no difference",
+        "DAGs are only for numbers",
+        "A Tree is a special type of DAG where every node has exactly one parent (except root)",
+        "Trees allow cycles; DAGs do not"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "All trees are DAGs, but not all DAGs are trees. A DAG can have a node with multiple parents (e.g., in git commit history).",
+      "explanationWrong": "Option 3 is reversed. Option 4 is false. Option 2 is an incorrect restriction."
+    },
+    {
+      "question": "Explain 'Adjacency List' vs 'Adjacency Matrix' for graph storage.",
+      "options": [
+        "Matrix is better for sparse graphs",
+        "List is only for directed graphs",
+        "List is more space-efficient for sparse graphs; Matrix is O(1) to check edge existence",
+        "They are the same"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Adjacency matrix uses O(V^2) space regardless of edges. Adjacency list uses O(V+E), making it much better for graphs with few edges.",
+      "explanationWrong": "Option 1 is reversed. Option 3 is false. Option 4 is false."
+    },
+    {
+      "question": "What is the 'Burrows-Wheeler Transform' primarily used for?",
+      "options": [
+        "Encrypting text",
+        "Rendering 3D graphics",
+        "Pre-processing text for better compression (used in bzip2)",
+        "Sorting integers"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "BWT rearranges text into runs of similar characters, which makes it much easier for subsequent algorithms (like Move-to-Front and Huffman) to compress.",
+      "explanationWrong": "Options 1, 3, and 4 are unrelated to BWT's purpose."
+    },
+    {
+      "question": "What is 'Radix Sort' and its complexity?",
+      "options": [
+        "A sorting algorithm for circles",
+        "The fastest possible sort for any data",
+        "A non-comparison sort that processes digits; O(nk) where k is the number of digits",
+        "A comparison sort; O(n log n)"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Radix sort avoids comparisons by using counting sort as a subroutine for each digit position, achieving linear time for specific data types.",
+      "explanationWrong": "Option 1 is for comparison sorts. Options 3 and 4 are incorrect descriptions."
+    },
+    {
+      "question": "What is the 'Stable Marriage Problem' and what algorithm solves it?",
+      "options": [
+        "A database join problem; SQL",
+        "A networking error; TCP",
+        "Finding a stable matching between two sets; Gale-Shapley algorithm",
+        "A social science problem; Solve by math"
+      ],
+      "correctIndex": 2,
+      "explanationRight": "Gale-Shapley ensures that no two elements prefer each other over their current partners, which has applications in hospital residency and school assignments.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or unrelated."
+    },
+    {
+      "question": "What is 'Bitmask DP'?",
+      "options": [
+        "A DP technique where an integer bitmask represents a subset of items to solve small NP-Hard problems",
+        "A method for fast addition",
+        "An optimization for graphics bitmasks",
+        "A way to hide code using bits"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Commonly used for problems like the Traveling Salesperson (TSP) on small 'n' (e.g., n < 20), where each bit 'i' being 1 means the i-th city has been visited.",
+      "explanationWrong": "Options 1, 3, and 4 are incorrect or misleading descriptions."
+    },
+    {
+      "question": "What is the difference between 'External' and 'Internal' sorting?",
+      "options": [
+        "Internal happens in RAM; External happens on disk when data is too large for RAM",
+        "They are the same",
+        "External is for websites",
+        "Internal is for CPUs; External is for GPUs"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "External sorting (like External Merge Sort) reads and writes chunks of data from/to the disk because the entire dataset cannot fit in the main memory.",
+      "explanationWrong": "Option 1 is false. Option 3 is false. Option 4 is an unrelated use case."
+    },
+    {
+      "question": "What is the complexity of 'Union-Find' operations with both Path Compression and Union by Rank?",
+      "options": [
+        "O(alpha(n)) - Inverse Ackermann function (nearly constant)",
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "The sequence of 'm' operations on 'n' elements takes O(m * alpha(n)). alpha(n) grows so slowly that for all practical values of n, it is less than 5.",
+      "explanationWrong": "Option 1 is without path compression. Option 2 is purely constant. Option 4 is worst-case without any optimizations."
+    },
+    {
+      "question": "What is a 'KD-Tree'?",
+      "options": [
+        "A tree with exactly K children",
+        "A method for sorting keys by distance",
+        "A special tree for Knock-Down structures",
+        "A space-partitioning data structure for organizing points in a k-dimensional space"
+      ],
+      "correctIndex": 3,
+      "explanationRight": "KD-Trees are used for high-dimensional search problems, such as nearest neighbor search and range searches in computer graphics.",
+      "explanationWrong": "Option 1 is a literal joke. Options 3 and 4 are slightly off or incorrect."
+    },
+    {
+      "question": "Explain 'Fenwick Tree' (Binary Indexed Tree) and its advantage.",
+      "options": [
+        "A concise data structure for prefix sums and point updates in O(log n) time",
+        "A tree for fast multiplication",
+        "A more complex version of Segment Tree",
+        "A tree that stores binary data"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Fenwick trees are easier to implement and use less memory than Segment trees, though they are primarily limited to prefix-style queries.",
+      "explanationWrong": "Option 1 is too broad. Option 3 is usually the opposite (simpler). Option 4 is incorrect."
+    }
+  ],
+  "DBMS": [
+    {
+      "question": "Which of the following describes DBMS best?",
+      "options": [
+        "A fruit",
+        "A programming language/concept",
+        "A vehicle",
+        "An animal"
+      ],
+      "correctIndex": 1,
+      "explanationRight": "Yes, DBMS is widely used in technology.",
+      "explanationWrong": "Oops, that is not correct. It relates to tech."
+    },
+    {
+      "question": "What is a primary defining feature of DBMS?",
+      "options": [
+        "Object Oriented / Structured Data",
+        "It can fly",
+        "It runs on diesel",
+        "It requires daily watering"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Correct, it revolves around data/objects.",
+      "explanationWrong": "Actually, it's about software engineering."
+    },
+    {
+      "question": "Which of the following is true?",
+      "options": [
+        "This is an example tough question.",
+        "1 + 1 = 3",
+        "None of the above",
+        "2 * 2 = 5"
+      ],
+      "correctIndex": 0,
+      "explanationRight": "Correct, this is a placeholder.",
+      "explanationWrong": "Incorrect. The correct answer was option 3."
+    }
+  ]
+}
