@@ -73,7 +73,7 @@ export async function* streamChatResponse(
             return {
                 type: 'text',
                 text: p.text || ''
-            };
+            } as Groq.Chat.Completions.ChatCompletionContentPart;
         });
 
         let role: 'user' | 'assistant' | 'system';
@@ -87,8 +87,14 @@ export async function* streamChatResponse(
 
         return {
             role,
-            content
-        };
+            content: content.length > 0 ? content : [{ type: 'text', text: ' ' }]
+        } as Groq.Chat.Completions.ChatCompletionMessageParam;
+    }).filter(msg => {
+       // Filter out empty messages to prevent API errors
+       if (Array.isArray(msg.content)) {
+           return msg.content.some((part: any) => part.type === 'text' && part.text?.trim() !== '' || part.type === 'image_url')
+       }
+       return true;
     });
 
     // Handle current user parts with clear separation between Context and Request
@@ -140,20 +146,30 @@ export async function* streamChatResponse(
         dynamicContext = `\n\nCURRENT CONTEXT: The user has selected the "${contextItem}" workspace/tutor. Tailor your responses specifically to this subject.`;
     }
 
-    const model = hasImage 
-        ? (import.meta.env.VITE_GROQ_VISION_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct') 
+    const model = (hasImage && import.meta.env.VITE_GROQ_VISION_MODEL)
+        ? import.meta.env.VITE_GROQ_VISION_MODEL
         : (import.meta.env.VITE_GROQ_MODEL || 'llama-3.3-70b-versatile');
 
     const modeInstruction = MODE_INSTRUCTIONS[mode] || MODE_INSTRUCTIONS.normal;
 
     try {
         const systemContent = systemInstruction || (BASE_SYSTEM_INSTRUCTION + modeInstruction + dynamicContext);
-
+        
+        const finalMessages: Groq.Chat.Completions.ChatCompletionMessageParam[] = [
+            { role: 'system', content: systemContent },
+            ...messages,
+        ];
+        
+        // Only push user message if there is actual content
+        if (currentContent.length > 0) {
+            finalMessages.push({ role: 'user', content: currentContent });
+        } else if (messages.length === 0) {
+            // If it's empty history and empty current message, provide a default
+             finalMessages.push({ role: 'user', content: "Hello" });
+        }
+        
         const stream = await client.chat.completions.create({
-            messages: [
-                { role: 'system', content: systemContent },
-                ...messages
-            ],
+            messages: finalMessages,
             model: model,
             stream: true,
         });

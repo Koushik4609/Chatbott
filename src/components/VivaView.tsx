@@ -108,14 +108,14 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
     }, []);
 
     const startWordHighlight = useCallback((text: string, durationMs: number, audioObj?: HTMLAudioElement) => {
-        const words = text.split(/\s+/).filter(w => w.length > 0);
+        const words = text.split(/\s+/).filter(_w => w.length > 0);
         setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
         (window as any)._lastSyncIdx = -1;
 
         if (words.length === 0) return;
 
-        const wordWeights = words.map(w => {
+        const wordWeights = words.map(_w => {
             let weight = Math.max(w.length, 3);
             if (w.endsWith(',') || w.endsWith(';')) weight += 6;
             if (w.endsWith('.') || w.endsWith('!') || w.endsWith('?')) weight += 12;
@@ -125,7 +125,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         const totalWeight = wordWeights.reduce((acc, val) => acc + val, 0);
         
         let accumulatedTimeMs = 0;
-        const wordTimings = words.map((w, i) => {
+        const wordTimings = words.map((_w, i) => {
             const wordDur = (wordWeights[i] / totalWeight) * durationMs;
             const segment = { start: accumulatedTimeMs, end: accumulatedTimeMs + wordDur };
             accumulatedTimeMs += wordDur;
@@ -139,7 +139,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             // Absolute hardware polling to lock text exactly to playhead (Perfect Sync)
             const syncTranscript = () => {
                 if (!audioObj || audioObj.ended || audioObj.paused) {
-                    if (audioObj && audioObj.paused && !audioObj.ended && audioObj.currentTime === 0) {
+                    if (audioObj && audioObj.paused && !audioObj.ended) {
                         animationFrameRef.current = requestAnimationFrame(syncTranscript);
                         return;
                     }
@@ -215,6 +215,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                 const updateLevel = () => {
                     if (audio.paused || audio.ended) {
                         (window as any).currentTtsLevel = 0;
+                        requestAnimationFrame(() => updateLevel());
                         return;
                     }
                     analyser.getByteFrequencyData(dataArray);
@@ -281,101 +282,19 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         let displayBase = fullText.replace(/<think>[\s\S]*?<\/think>/gi, '');
 
         const cleanText = displayBase
-            .replace(/<score>[\s\S]*?<\/score>/gi, '')
-            .replace(/<\/?(review|question)>/gi, ' ')
-            .replace(/[*#_~]/g, '')
-            .replace(/\s+/g, ' ')
+            .replace(/<\/?(review|question|score)>/gi, '')
+            .replace(/###|[*_`~]/g, '')
             .trim();
-            
+        
         const displayText = formatDisplay(displayBase);
-        const words = displayText.split(/\s+/).filter(w => w.length > 0);
+        const words = displayText.split(/\s+/).filter(_w => w.length > 0);
         setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
-
-        // ========== PRIORITY 1: ElevenLabs TTS (Bella Voice) ==========
-        const xiApiKey = import.meta.env.VITE_ELEVENLABS_API_KEY;
-        const xiVoiceId = import.meta.env.VITE_ELEVENLABS_VOICE_ID;
-
-        if (xiApiKey && xiVoiceId && xiApiKey.trim() !== "" && xiVoiceId.trim() !== "") {
-            setIsSpeaking(true);
-            try {
-                console.log('🎤 Attempting ElevenLabs TTS (Bella)...');
-                const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${xiVoiceId}?output_format=mp3_44100_128`, {
-                    method: "POST",
-                    headers: {
-                        "xi-api-key": xiApiKey,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        text: cleanText,
-                        model_id: "eleven_multilingual_v2",
-                        voice_settings: {
-                            stability: 0.40,
-                            similarity_boost: 0.85,
-                            style: 0.25,
-                            use_speaker_boost: true
-                        }
-                    })
-                });
-
-                if (currentSpeakId !== speakIdRef.current) return;
-
-                if (!response.ok) throw new Error("ElevenLabs API request failed");
-
-                const audioBlob = await response.blob();
-                const audioUrl = URL.createObjectURL(audioBlob);
-                const audio = new Audio(audioUrl);
-                currentAudioRef.current = audio;
-
-                audio.onloadedmetadata = () => {
-                    if (audio.duration === Infinity) {
-                        audio.currentTime = 1e101;
-                        audio.ontimeupdate = () => {
-                            audio.ontimeupdate = null;
-                            audio.currentTime = 0;
-                            const durMs = audio.duration * 1000;
-                            startWordHighlight(displayText, durMs, audio);
-                            setupVoiceSync(audio);
-                        };
-                    } else {
-                        let dur = audio.duration * 1000;
-                        if (!dur || dur === Infinity || Number.isNaN(dur)) {
-                            dur = estimateSpeechDuration(cleanText);
-                        }
-                        startWordHighlight(displayText, dur, audio);
-                        setupVoiceSync(audio);
-                    }
-                };
-
-                audio.onended = () => {
-                    setIsSpeaking(false);
-                    setIsTimerRunning(true);
-                    setCurrentWordIndex(displayText.split(/\s+/).filter(w => w.length > 0).length);
-                    currentAudioRef.current = null;
-                    URL.revokeObjectURL(audioUrl);
-                };
-                audio.onerror = () => {
-                    setIsSpeaking(false);
-                    setIsTimerRunning(true);
-                    URL.revokeObjectURL(audioUrl);
-                };
-
-                await audio.play().catch(async () => {
-                    console.warn("Autoplay blocked, retrying...");
-                    await new Promise(res => setTimeout(res, 300));
-                    audio.play();
-                });
-                console.log('✅ ElevenLabs successfully played');
-                return;
-            } catch (err) {
-                console.error("ElevenLabs Error, falling back to Groq TTS:", err);
-            }
-        }
 
         // ========== PRIORITY 2: Groq Orpheus TTS (Fallback) ==========
         try {
             setIsSpeaking(true);
-            console.log('🎤 Falling back to Groq Orpheus TTS...');
+            console.log('🎤 Attempting Groq Orpheus TTS...');
             const audioBlob = await groqTextToSpeech(cleanText);
             if (currentSpeakId !== speakIdRef.current) return;
 
@@ -407,7 +326,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                 audio.onended = () => {
                     setIsSpeaking(false);
                     setIsTimerRunning(true);
-                    setCurrentWordIndex(displayText.split(/\s+/).filter(w => w.length > 0).length);
+                    setCurrentWordIndex(displayText.split(/\s+/).filter(_w => w.length > 0).length);
                     currentAudioRef.current = null;
                     URL.revokeObjectURL(audioUrl);
                 };
@@ -450,7 +369,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         utterance.onend = () => {
             setIsSpeaking(false);
             setIsTimerRunning(true);
-            setCurrentWordIndex(displayText.split(/\s+/).filter(w => w.length > 0).length);
+            setCurrentWordIndex(displayText.split(/\s+/).filter(_w => w.length > 0).length);
         };
         
         utterance.onerror = () => {
@@ -554,6 +473,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         if (!topic.trim()) return;
 
         setIsSessionActive(true);
+        setIsSpeaking(false);
         setQuestionCount(1);
         setTimeLeft(60);
         setIsTimerRunning(false);
@@ -572,19 +492,12 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             lastScores: []
         });
 
-        const systemPrompt = `You are Bella, a warm, friendly, and slightly energetic AI teacher conducting a Viva Voce exam session.
+        const systemPrompt = `You are a warm, friendly, and slightly energetic AI teacher conducting a Viva Voce exam session.
 Your goal is to make the student feel like they are learning with a real, caring teacher — not a machine.
 
-PERSONALITY:
-- Use natural, human phrases like "Hmm okay!", "Nice try!", "You're doing really well!", "Let's work on this together!"
-- Be encouraging, motivating, and conversational
-- Avoid robotic or stiff language
-- Sound like a friendly female teacher who genuinely cares about the student's progress
-
-SESSION DETAILS:
-- Topic: ${topic}
-- Difficulty: ${difficulty.toUpperCase()}
-- Mode: ${mode === 'beginner' ? 'BEGINNER — Use very simple language, short explanations, and extra encouragement' : 'NORMAL — Use standard academic language, clear but not overwhelming'}
+Topic: ${topic}
+Difficulty: ${difficulty.toUpperCase()}
+Mode: ${mode === 'beginner' ? 'BEGINNER — Use very simple language, short explanations, and extra encouragement' : 'NORMAL — Use standard academic language, clear but not overwhelming'}
 
 BEHAVIOR RULES:
 1. Ask ONE question at a time — never multiple questions together
@@ -654,12 +567,12 @@ IMPORTANT: DO NOT use markdown headers like ###. DO NOT output <think> tags or i
             ? 'The student is struggling. Simplify the next question a bit, be extra encouraging, and offer a hint.'
             : 'The student is doing okay. Maintain current difficulty.';
 
-        const weakAreasSummary = memory.weakAreas.length > 0
-            ? `The student has shown weakness in: ${memory.weakAreas.slice(-3).join(', ')}. Consider revisiting.`
+        const weaknessesText = memory.weakAreas.length > 0 
+            ? Array.from(new Set(memory.weakAreas)).slice(-3).join(', ') 
             : 'No significant weak areas detected yet.';
 
         try {
-            const systemPrompt = `You are Bella, a warm and energetic AI teacher continuing a Viva Voce exam session.
+            const systemPrompt = `You are a warm and energetic AI teacher continuing a Viva Voce exam session.
 
 SESSION CONTEXT:
 - Topic: ${topic}
@@ -667,7 +580,7 @@ SESSION CONTEXT:
 - Current Question: ${questionCount + 1} of 5
 - Student Avg Score So Far: ${avgScore.toFixed(1)} / 10
 - Adaptive Hint: ${adaptiveHint}
-- Memory: ${weakAreasSummary}
+- Memory: ${weaknessesText}
 - Mode: ${mode === 'beginner' ? 'BEGINNER — extra simple and encouraging' : 'NORMAL'}
 
 PERSONALITY:
@@ -927,7 +840,20 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: timeLeft <= 10 ? 'rgba(239, 68, 68, 0.1)' : 'var(--bg-secondary)', color: timeLeft <= 10 ? '#ef4444' : 'var(--brand-primary)', padding: '0.5rem 1rem', borderRadius: '30px', fontWeight: 600 }}>
                             <Timer size={18} /> <span>00:{timeLeft.toString().padStart(2, '0')}</span>
                         </div>
-                        <button className="danger-ghost-btn" onClick={() => { window.speechSynthesis.cancel(); if (currentAudioRef.current) { currentAudioRef.current.pause(); currentAudioRef.current = null; } if (wordTimerRef.current) clearInterval(wordTimerRef.current); stopAudioVisualizer(); setIsSessionActive(false); }}>End Session</button>
+                        <button className="danger-ghost-btn" onClick={() => { 
+                            window.speechSynthesis.cancel(); 
+                            if (currentAudioRef.current) { 
+                                currentAudioRef.current.pause(); 
+                                currentAudioRef.current = null; 
+                            } 
+                            if (wordTimerRef.current) {
+                                clearInterval(wordTimerRef.current);
+                            }
+                            speakIdRef.current++; // Invalidates any pending audio
+                            setIsSpeaking(false);
+                            stopAudioVisualizer(); 
+                            setIsSessionActive(false); 
+                        }}>End Session</button>
                     </div>
                 </div>
             </div>
@@ -939,7 +865,7 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                             <div key={i} className={`viva-message ${m.role}`} style={{ maxWidth: '80%', alignSelf: m.role === 'examiner' ? 'flex-start' : 'flex-end', background: m.role === 'examiner' ? 'var(--bg-secondary)' : 'var(--brand-primary)', color: m.role === 'examiner' ? 'var(--text-primary)' : 'white', padding: '1rem 1.5rem', borderRadius: m.role === 'examiner' ? '2px 20px 20px 20px' : '20px 20px 2px 20px', lineHeight: '1.6', position: 'relative' }}>
                                 {m.role === 'examiner' && (
                                     <div style={{ fontSize: '0.7rem', color: isSpeaking && i === messages.length - 1 ? '#007aff' : 'var(--brand-primary)', marginBottom: '0.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                        {isSpeaking && i === messages.length - 1 ? <><Volume2 size={10} className="animate-pulse" /> BELLA IS SPEAKING...</> : <><AlertCircle size={10} /> BELLA · AI TUTOR</>}
+                                        {isSpeaking && i === messages.length - 1 ? <><Volume2 size={10} className="animate-pulse" /> AI EXAMINER IS SPEAKING...</> : <><AlertCircle size={10} /> AI EXAMINER</>}
                                         {/* Score chip on examiner messages (shows previous answer's score) */}
                                         {m.score !== undefined && (
                                             <span style={{
@@ -962,7 +888,7 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                                 <div style={{ whiteSpace: 'pre-wrap' }}>{m.display_text || m.text}</div>
                             </div>
                         ))}
-                        {isTyping && <div className="viva-message examiner" style={{ alignSelf: 'flex-start', background: 'var(--bg-secondary)', padding: '1rem 1.5rem', borderRadius: '2px 20px 20px 20px' }}><div style={{ fontSize: '0.7rem', color: 'var(--brand-primary)', marginBottom: '0.5rem', fontWeight: 700 }}>💬 Bella is thinking...</div><div className="typing-dots"><div className="typing-dot"></div><div className="typing-dot"></div><div className="typing-dot"></div></div></div>}
+                        {isTyping && <div className="viva-message examiner" style={{ alignSelf: 'flex-start', background: 'var(--bg-secondary)', padding: '1rem 1.5rem', borderRadius: '2px 20px 20px 20px' }}><div style={{ fontSize: '0.7rem', color: 'var(--brand-primary)', marginBottom: '0.5rem', fontWeight: 700 }}>💬 AI Examiner is thinking...</div><div className="typing-dots"><div className="typing-dot"></div><div className="typing-dot"></div><div className="typing-dot"></div></div></div>}
                         {feedback && <div style={{ textAlign: 'center', padding: '1.25rem', background: 'linear-gradient(135deg, rgba(16,185,129,0.1), rgba(0,122,255,0.05))', color: '#10b981', borderRadius: '16px', fontWeight: 700, fontSize: '1.05rem', border: '1px solid rgba(16,185,129,0.2)' }}>{feedback}</div>}
                         <div ref={messagesEndRef} />
                     </div>
@@ -972,7 +898,7 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                     <div style={{ flex: 1, position: 'relative' }}>
                         <VRMAvatar status={avatarStatus as any} />
                     </div>
-                    <div style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.05em' }}>AI EXAMINER: BELLA</div>
+                    <div style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.05em' }}>AI EXAMINER</div>
                 </div>
             </div>
 

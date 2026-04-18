@@ -125,7 +125,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
 
         const updateMouth = () => {
             const vrm = vrmRef.current;
-            if (vrm && vrm.expressionManager) {
+            if (vrm && vrm?.expressionManager) {
                 if (isSpeakingRef.current) {
                     const level = typeof window.currentTtsLevel === 'number' ? window.currentTtsLevel : 0;
                     let mouthOpen = Math.min(Math.max(level * 3.5, 0), 1.0);
@@ -135,7 +135,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                     }
                     
                     // Reset visemes
-                    ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm.expressionManager.setValue(v, 0));
+                    ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm?.expressionManager?.setValue(v, 0));
                     
                     if (mouthOpen > 0.02) {
                         const wordText = (window.currentActiveWordText || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -161,28 +161,28 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                             else if (targetVowel === 'u') viseme = 'ou';
                             
                             // Emphasize the actual primary vowel using the audio amplitude
-                            vrm.expressionManager.setValue(viseme, mouthOpen * 0.9);
+                            vrm?.expressionManager?.setValue(viseme, mouthOpen * 0.9);
                             
                             // Add slight fallback jaw drop ('aa') if it's not 'aa' so her mouth actually opens
                             if (viseme !== 'aa') {
-                                vrm.expressionManager.setValue('aa', mouthOpen * 0.35);
+                                vrm?.expressionManager?.setValue('aa', mouthOpen * 0.35);
                             }
                         } else {
                             // Fallback if no vowels found for current phoneme (e.g. "shhh", "hmm")
-                            vrm.expressionManager.setValue('aa', mouthOpen * 0.5);
-                            vrm.expressionManager.setValue('ih', mouthOpen * 0.3);
+                            vrm?.expressionManager?.setValue('aa', mouthOpen * 0.5);
+                            vrm?.expressionManager?.setValue('ih', mouthOpen * 0.3);
                         }
                     }
                 } else {
-                    ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm.expressionManager.setValue(v, 0));
+                    ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm?.expressionManager?.setValue(v, 0));
                 }
 
                 // Global natural blinking (independent of speaking to emulate human behavior)
                 if (Math.random() > 0.98 && !window.isBlinking) {
                     window.isBlinking = true;
-                    if (vrm.expressionManager) vrm.expressionManager.setValue('blink', 1);
+                    if (vrm?.expressionManager) vrm?.expressionManager?.setValue('blink', 1);
                     setTimeout(() => {
-                        if (vrm.expressionManager) vrm.expressionManager.setValue('blink', 0);
+                        if (vrm?.expressionManager) vrm?.expressionManager?.setValue('blink', 0);
                         setTimeout(() => {
                            window.isBlinking = false;
                         }, 50); // slight cooldown

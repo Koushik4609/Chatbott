@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Lock, User, ArrowRight, AlertCircle, Bot } from 'lucide-react';
-import { auth, googleProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from '../lib/firebase';
+import { auth, googleProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence } from '../lib/firebase';
 
 interface AuthViewProps {
   onLoginSuccess: (name: string) => void;
@@ -20,6 +20,8 @@ export function AuthView({ onLoginSuccess }: AuthViewProps) {
     setLoading(true);
 
     try {
+      await setPersistence(auth, browserLocalPersistence);
+      
       if (isLogin) {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         onLoginSuccess(userCredential.user.displayName || userCredential.user.email?.split('@')[0] || 'Student');
@@ -48,9 +50,11 @@ export function AuthView({ onLoginSuccess }: AuthViewProps) {
     setError('');
     setLoading(true);
     try {
+      await setPersistence(auth, browserLocalPersistence);
       const result = await signInWithPopup(auth, googleProvider);
       onLoginSuccess(result.user.displayName || 'Student');
     } catch (err: any) {
+      console.error(err);
       if (err.message.includes('mock_key') || err.message.includes('API key not valid')) {
         setError('Firebase not configured. Please add VITE_FIREBASE_API_KEY to your .env file.');
       } else {
