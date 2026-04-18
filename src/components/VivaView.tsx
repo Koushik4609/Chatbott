@@ -108,7 +108,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
     }, []);
 
     const startWordHighlight = useCallback((text: string, durationMs: number, audioObj?: HTMLAudioElement) => {
-        const words = text.split(/\s+/).filter(_w => w.length > 0);
+        const words = text.split(/\s+/).filter(_w => _w.length > 0);
         setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
         (window as any)._lastSyncIdx = -1;
@@ -116,9 +116,9 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         if (words.length === 0) return;
 
         const wordWeights = words.map(_w => {
-            let weight = Math.max(w.length, 3);
-            if (w.endsWith(',') || w.endsWith(';')) weight += 6;
-            if (w.endsWith('.') || w.endsWith('!') || w.endsWith('?')) weight += 12;
+            let weight = Math.max(_w.length, 3);
+            if (_w.endsWith(',') || _w.endsWith(';')) weight += 6;
+            if (_w.endsWith('.') || _w.endsWith('!') || _w.endsWith('?')) weight += 12;
             return weight;
         });
 
@@ -287,7 +287,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             .trim();
         
         const displayText = formatDisplay(displayBase);
-        const words = displayText.split(/\s+/).filter(_w => w.length > 0);
+        const words = displayText.split(/\s+/).filter(_w => _w.length > 0);
         setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
 
@@ -326,7 +326,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                 audio.onended = () => {
                     setIsSpeaking(false);
                     setIsTimerRunning(true);
-                    setCurrentWordIndex(displayText.split(/\s+/).filter(_w => w.length > 0).length);
+                    setCurrentWordIndex(displayText.split(/\s+/).filter(_w => _w.length > 0).length);
                     currentAudioRef.current = null;
                     URL.revokeObjectURL(audioUrl);
                 };
@@ -369,7 +369,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         utterance.onend = () => {
             setIsSpeaking(false);
             setIsTimerRunning(true);
-            setCurrentWordIndex(displayText.split(/\s+/).filter(_w => w.length > 0).length);
+            setCurrentWordIndex(displayText.split(/\s+/).filter(_w => _w.length > 0).length);
         };
         
         utterance.onerror = () => {
@@ -594,7 +594,7 @@ STRICT FORMATTING RULE:
 Every response MUST use EXACTLY these XML tags:
 <review>Warm, human evaluation of the student's answer. Mention what was correct, what was missing. Be specific but encouraging.</review>
 <score>A single integer from 0 to 10</score>
-<question>One focused, clear follow-up academic question. On the 5th answer, write "Session Complete" here and include a motivating session summary in the review.</question>
+<question>One focused, clear follow-up academic question. On the 5th answer, write "Session Complete" here and include a motivating session summary in the revie_w.</question>
 
 IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> tags or verbose reasoning intents.`;
 
