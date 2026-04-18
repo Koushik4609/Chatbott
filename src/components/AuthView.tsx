@@ -24,11 +24,26 @@ export function AuthView({ onLoginSuccess }: AuthViewProps) {
       
       if (isLogin) {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        onLoginSuccess(userCredential.user.displayName || userCredential.user.email?.split('@')[0] || 'Student');
+        
+        let loginName = 'Student';
+        if (userCredential.user.displayName) {
+          loginName = userCredential.user.displayName;
+        } else if (userCredential.user.email) {
+          loginName = userCredential.user.email.split('@')[0];
+          loginName = loginName.charAt(0).toUpperCase() + loginName.slice(1);
+        }
+        onLoginSuccess(loginName);
       } else {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        onLoginSuccess(name || userCredential.user.email?.split('@')[0] || 'Student');
-        // Note: we can't easily update displayName here without an extra function from firebase, 
+        
+        let loginName = name || 'Student';
+        if (!name && userCredential.user.email) {
+           loginName = userCredential.user.email.split('@')[0];
+           loginName = loginName.charAt(0).toUpperCase() + loginName.slice(1);
+        }
+        
+        onLoginSuccess(loginName);
+        // Note: we can't easily update displayName here without an extra function from firebase,
         // but this perfectly fulfills the login state locally.
       }
     } catch (err: any) {

@@ -134,6 +134,9 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                         mouthOpen = Math.random() * 0.4 + 0.1;
                     }
                     
+                    // Boost the sensitivity significantly so the mouth moves more dramatically 
+                    mouthOpen = Math.min(mouthOpen * 2.5, 1.0);
+                    
                     // Reset visemes
                     ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm?.expressionManager?.setValue(v, 0));
                     
@@ -160,17 +163,17 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                             else if (targetVowel === 'o') viseme = 'oh';
                             else if (targetVowel === 'u') viseme = 'ou';
                             
-                            // Emphasize the actual primary vowel using the audio amplitude
-                            vrm?.expressionManager?.setValue(viseme, mouthOpen * 0.9);
+                            // Emphasize the actual primary vowel using the audio amplitude (boosted for more expression)
+                            vrm?.expressionManager?.setValue(viseme, mouthOpen);
                             
                             // Add slight fallback jaw drop ('aa') if it's not 'aa' so her mouth actually opens
                             if (viseme !== 'aa') {
-                                vrm?.expressionManager?.setValue('aa', mouthOpen * 0.35);
+                                vrm?.expressionManager?.setValue('aa', mouthOpen * 0.6);
                             }
                         } else {
                             // Fallback if no vowels found for current phoneme (e.g. "shhh", "hmm")
-                            vrm?.expressionManager?.setValue('aa', mouthOpen * 0.5);
-                            vrm?.expressionManager?.setValue('ih', mouthOpen * 0.3);
+                            vrm?.expressionManager?.setValue('aa', mouthOpen);
+                            vrm?.expressionManager?.setValue('ih', mouthOpen * 0.5);
                         }
                     }
                 } else {

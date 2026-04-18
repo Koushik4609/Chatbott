@@ -163,7 +163,7 @@ export function Sidebar({
 
             <div className="sidebar-footer">
                 <div className="profile-trigger" onClick={() => setShowProfileMenu(!showProfileMenu)}>
-                    <div className="user-avatar">{userName.slice(0, 2).toUpperCase()}</div>
+                    <div className="user-avatar">{userName.charAt(0).toUpperCase()}</div>
                     <div className="user-info">
                         <span className="user-name">{userName}</span>
                     </div>
