@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD9HP6RiDWCNWMd-AarLcripr8qsrSP_T4",
@@ -13,6 +14,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 // Explicitly force unlimited local persistence to survive all reloads & tab closes
 setPersistence(auth, browserLocalPersistence).catch((error) => {
@@ -23,6 +25,7 @@ const googleProvider = new GoogleAuthProvider();
 
 export { 
     auth, 
+    db,
     googleProvider, 
     signInWithPopup, 
     createUserWithEmailAndPassword, 

@@ -23,6 +23,7 @@ import { FlashcardsView } from './components/FlashcardsView';
 import { AuthView } from './components/AuthView';
 import { auth, onAuthStateChanged, signOut } from './lib/firebase';
 import type { DashboardStats } from './components/DashboardView';
+import { saveChat, loadChats } from './utils/chat';
 import './index.css';
 
 export interface Session {
@@ -135,9 +136,51 @@ function App() {
   // Authentication Listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      console.log("Auth State Changed - User:", user);
       if (user) {
         setIsAuthenticated(true);
-        if (user.displayName) setUserName(user.displayName);
+        // Fallback sequence: try displayName first, then try the name from localStorage if it exists, otherwise extract from email
+        const storedName = localStorage.getItem('user-name');
+        let finalName = 'Student';
+        
+        if (user.displayName) {
+           finalName = user.displayName;
+        } else if (storedName && storedName !== 'Student' && storedName !== 'Koushik raj Majji') {
+           finalName = storedName;
+        } else if (user.email) {
+           finalName = user.email.split('@')[0];
+           // Capitalize first letter
+           finalName = finalName.charAt(0).toUpperCase() + finalName.slice(1);
+        }
+        
+        setUserName(finalName);
+        localStorage.setItem('user-name', finalName);
+
+        // Load Firestore chat history upon login
+        loadChats().then((chats: any[]) => {
+          if (chats.length > 0) {
+            // Simply map the simplified chat docs into the local message UI format. 
+            // NOTE: Doing a pure simplistic override since the user requested "setMessages(chats)".
+            // However, the current app has its own Session architecture. To fulfill the strict request,
+            // we will format them as Message[] types and inject them into the active chat display.
+            const historyMessages: Message[] = chats.flatMap(chat => [
+              {
+                id: `${chat.id}-user`,
+                role: 'user',
+                parts: [{ text: chat.message }],
+                isStreaming: false
+              },
+              {
+                id: `${chat.id}-assistant`,
+                role: 'assistant',
+                parts: [{ text: chat.reply }],
+                isStreaming: false
+              }
+            ]);
+            setMessages(historyMessages);
+          }
+        }).catch(err => console.error("Error loading history: ", err));
+
       } else {
         setIsAuthenticated(false);
       }
@@ -411,6 +454,13 @@ function App() {
         )
       );
 
+      // SAVE CHAT 🔥 (as requested by user)
+      if (firstUserText) {
+        saveChat(firstUserText, streamedResponse).catch(err => 
+          console.error("Failed to save chat to firestore", err)
+        );
+      }
+
       // Update or create session
       setSessions(prev => {
         const updatedMessages = [...messages, userMessage, finalBotMessage];
@@ -543,6 +593,7 @@ function App() {
                     role={msg.role}
                     parts={msg.parts}
                     isStreaming={msg.isStreaming}
+                    userName={userName}
                     onSaveAsNote={(content) => saveToNotes(sessions.find(s => s.id === currentSessionId)?.title || 'Study Note', content)}
                   />
                 ))
