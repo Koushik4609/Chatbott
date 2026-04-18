@@ -54,7 +54,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
     const [isTimerRunning, setIsTimerRunning] = useState(false);
 
     // Live transcript states
-    const [liveTranscriptWords, setLiveTranscriptWords] = useState<string[]>([]);
+    
     const [currentWordIndex, setCurrentWordIndex] = useState(-1);
     const [showLiveTranscript, setShowLiveTranscript] = useState(true);
 
@@ -109,7 +109,6 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
 
     const startWordHighlight = useCallback((text: string, durationMs: number, audioObj?: HTMLAudioElement) => {
         const words = text.split(/\s+/).filter(_w => _w.length > 0);
-        setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
         (window as any)._lastSyncIdx = -1;
 
@@ -287,8 +286,6 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             .trim();
         
         const displayText = formatDisplay(displayBase);
-        const words = displayText.split(/\s+/).filter(_w => _w.length > 0);
-        setLiveTranscriptWords(words);
         setCurrentWordIndex(-1);
 
         // ========== PRIORITY 2: Groq Orpheus TTS (Fallback) ==========
@@ -480,7 +477,6 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         setMessages([]);
         setFeedback(null);
         setIsTyping(true);
-        setLiveTranscriptWords([]);
         setCurrentWordIndex(-1);
         setMemory({
             topicsStudied: [topic],
@@ -550,7 +546,6 @@ IMPORTANT: DO NOT use markdown headers like ###. DO NOT output <think> tags or i
         }
         setIsRecording(false);
         setIsTimerRunning(false);
-        setLiveTranscriptWords([]);
         setCurrentWordIndex(-1);
 
         setMessages(prev => [...prev, { role: 'student', text: userMsg }]);
@@ -694,70 +689,6 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
         };
     }, []);
 
-    const renderLiveTranscript = () => {
-        if (!isSpeaking && currentWordIndex < 0) return null;
-        if (liveTranscriptWords.length === 0) return null;
-
-        return (
-            <div className="viva-live-transcript" ref={liveTranscriptRef} style={{
-                margin: '0 2rem',
-                padding: '1.25rem 1.75rem',
-                background: 'linear-gradient(135deg, rgba(0, 122, 255, 0.06) 0%, rgba(139, 92, 246, 0.06) 100%)',
-                borderRadius: '20px',
-                border: '1px solid rgba(0, 122, 255, 0.15)',
-                position: 'relative',
-                overflow: 'hidden',
-            }}>
-                {isSpeaking && (
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: '2px',
-                        background: 'linear-gradient(90deg, transparent, #007aff, #8b5cf6, #007aff, transparent)',
-                        backgroundSize: '200% 100%',
-                        animation: 'shimmerSlide 2s linear infinite',
-                    }} />
-                )}
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                    <Volume2 size={14} style={{ color: '#007aff', animation: isSpeaking ? 'pulse 1.5s infinite' : 'none' }} />
-                    <span style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#007aff' }}>Live Transcript</span>
-                    {isSpeaking && (
-                        <div style={{ display: 'flex', gap: '3px', marginLeft: '0.5rem' }}>
-                            {[0, 1, 2].map(i => <div key={i} style={{ width: '3px', height: '12px', borderRadius: '2px', background: '#007aff', animation: `voiceBar 0.8s ease-in-out ${i * 0.15}s infinite alternate` }} />)}
-                        </div>
-                    )}
-                </div>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 6px', lineHeight: '1.8', maxHeight: '120px', overflowY: 'auto' }}>
-                    {liveTranscriptWords.map((word, idx) => {
-                        const isActive = idx === currentWordIndex;
-                        const isSpoken = idx < currentWordIndex;
-                        const isUnspoken = idx > currentWordIndex;
-                        return (
-                            <span key={idx} className={isActive ? 'viva-word-active' : ''} style={{
-                                display: 'inline-block',
-                                padding: '2px 5px',
-                                borderRadius: '6px',
-                                fontSize: '0.95rem',
-                                fontWeight: isActive ? 700 : 400,
-                                color: isActive ? '#fff' : isSpoken ? 'var(--text-primary)' : 'var(--text-muted)',
-                                background: isActive ? 'linear-gradient(135deg, #007aff, #8b5cf6)' : 'transparent',
-                                boxShadow: isActive ? '0 0 12px rgba(0, 122, 255, 0.4), 0 0 24px rgba(139, 92, 246, 0.2)' : 'none',
-                                opacity: isUnspoken ? 0.3 : 1,
-                                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                                transform: isActive ? 'scale(1.1)' : 'scale(1)',
-                            }}>
-                                {word}
-                            </span>
-                        );
-                    })}
-                </div>
-            </div>
-        );
-    };
 
     const renderWaveform = () => {
         if (!isRecording) return null;
@@ -858,6 +789,7 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                 </div>
             </div>
             
+            {/* Split layout: Avatar on left, Transcript on right */}
             <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
                     <div className="viva-chat-area" style={{ flex: 1, overflowY: 'auto', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -892,8 +824,8 @@ IMPORTANT: DO NOT use ### headers. Use plain text only. DO NOT output <think> ta
                         {feedback && <div style={{ textAlign: 'center', padding: '1.25rem', background: 'linear-gradient(135deg, rgba(16,185,129,0.1), rgba(0,122,255,0.05))', color: '#10b981', borderRadius: '16px', fontWeight: 700, fontSize: '1.05rem', border: '1px solid rgba(16,185,129,0.2)' }}>{feedback}</div>}
                         <div ref={messagesEndRef} />
                     </div>
-                    {showLiveTranscript && renderLiveTranscript()}
                 </div>
+                
                 <div style={{ width: '50%', maxWidth: '600px', flexShrink: 0, borderLeft: '1px solid var(--border-color)', background: 'var(--bg-secondary)', padding: '1.5rem', display: 'flex', flexDirection: 'column' }}>
                     <div style={{ flex: 1, position: 'relative' }}>
                         <VRMAvatar status={avatarStatus as any} />
