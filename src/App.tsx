@@ -34,8 +34,9 @@ export interface Session {
   lastUpdated: number;
 }
 
-export interface Message extends MessageProps {
+export interface Message extends Omit<MessageProps, 'userName'> {
   id: string;
+  userName?: string;
 }
 
 export interface Note {

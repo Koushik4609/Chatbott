@@ -1,4 +1,4 @@
-import { Bot, User, FileText, Copy, Check, BookmarkPlus } from 'lucide-react';
+import { Bot, FileText, Copy, Check, BookmarkPlus } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -34,14 +34,16 @@ function MermaidChart({ chart }: { chart: string }) {
     return <div ref={ref} className="mermaid-container" style={{overflowX: 'auto', background: 'var(--bg-primary)', padding: '1rem', borderRadius: '12px'}} />;
 }
 
-export interface MessageProps {
+export type MessageProps = {
+    key?: string;
     role: 'user' | 'assistant';
     parts: ChatPart[];
     isStreaming?: boolean;
     onSaveAsNote?: (content: string) => void;
+    userName?: string; // ✅ ADD THIS
 }
 
-export function MessageBubble({ role, parts, isStreaming, onSaveAsNote }: MessageProps) {
+export function MessageBubble({ role, parts, isStreaming, onSaveAsNote, userName = "User" }: MessageProps) {
     const isUser = role === 'user';
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [hasSaved, setHasSaved] = useState(false);
@@ -163,8 +165,10 @@ export function MessageBubble({ role, parts, isStreaming, onSaveAsNote }: Messag
             </div>
 
             {isUser && (
-                <div className="avatar-container user">
-                    <User size={20} strokeWidth={1.5} />
+                <div className="avatar-container user" title={userName}>
+                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'white' }}>
+                        {userName.charAt(0).toUpperCase()}
+                    </span>
                 </div>
             )}
         </div>
