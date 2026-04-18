@@ -281,12 +281,93 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
         let displayBase = fullText.replace(/<think>[\s\S]*?<\/think>/gi, '');
 
         const cleanText = displayBase
-            .replace(/<\/?(review|question|score)>/gi, '')
+            .replace(/<\/?(review|question|score)>/gi, ' ')
+            .replace(/<score>[\s\S]*?<\/score>/gi, '')
             .replace(/###|[*_`~]/g, '')
             .trim();
         
         const displayText = formatDisplay(displayBase);
         setCurrentWordIndex(-1);
+
+        // ========== PRIORITY 1: ElevenLabs TTS (Bella Voice) ==========
+        const xiApiKey = import.meta.env.VITE_ELEVENLABS_API_KEY;
+        const xiVoiceId = import.meta.env.VITE_ELEVENLABS_VOICE_ID;
+
+        if (xiApiKey && xiVoiceId && xiApiKey.trim() !== "" && xiVoiceId.trim() !== "") {
+            setIsSpeaking(true);
+            try {
+                console.log('🎤 Attempting ElevenLabs TTS...');
+                const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${xiVoiceId}?output_format=mp3_44100_128`, {
+                    method: "POST",
+                    headers: {
+                        "xi-api-key": xiApiKey,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        text: cleanText,
+                        model_id: "eleven_multilingual_v2",
+                        voice_settings: {
+                            stability: 0.40,
+                            similarity_boost: 0.85,
+                            style: 0.25,
+                            use_speaker_boost: true
+                        }
+                    })
+                });
+
+                if (currentSpeakId !== speakIdRef.current) return;
+
+                if (!response.ok) throw new Error("ElevenLabs API request failed");
+
+                const audioBlob = await response.blob();
+                const audioUrl = URL.createObjectURL(audioBlob);
+                const audio = new Audio(audioUrl);
+                currentAudioRef.current = audio;
+
+                audio.onloadedmetadata = () => {
+                    if (audio.duration === Infinity) {
+                        audio.currentTime = 1e101;
+                        audio.ontimeupdate = () => {
+                            audio.ontimeupdate = null;
+                            audio.currentTime = 0;
+                            const durMs = audio.duration * 1000;
+                            startWordHighlight(displayText, durMs, audio);
+                            setupVoiceSync(audio);
+                        };
+                    } else {
+                        let dur = audio.duration * 1000;
+                        if (!dur || dur === Infinity || Number.isNaN(dur)) {
+                            dur = estimateSpeechDuration(cleanText);
+                        }
+                        startWordHighlight(displayText, dur, audio);
+                        setupVoiceSync(audio);
+                    }
+                };
+
+                audio.onended = () => {
+                    setIsSpeaking(false);
+                    setIsTimerRunning(true);
+                    setCurrentWordIndex(displayText.split(/\s+/).filter(_w => _w.length > 0).length);
+                    currentAudioRef.current = null;
+                    URL.revokeObjectURL(audioUrl);
+                };
+                audio.onerror = () => {
+                    setIsSpeaking(false);
+                    setIsTimerRunning(true);
+                    URL.revokeObjectURL(audioUrl);
+                };
+
+                await audio.play().catch(async () => {
+                    console.warn("Autoplay blocked, retrying...");
+                    await new Promise(res => setTimeout(res, 300));
+                    audio.play();
+                });
+                console.log('✅ ElevenLabs successfully played');
+                return;
+            } catch (err) {
+                console.error("ElevenLabs Error, falling back to Groq TTS:", err);
+            }
+        }
 
         // ========== PRIORITY 2: Groq Orpheus TTS (Fallback) ==========
         try {
