@@ -205,11 +205,12 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             if (!(audio as any).__hasSourceNode) {
                 const source = ctx.createMediaElementSource(audio);
                 const analyser = ctx.createAnalyser();
-                analyser.fftSize = 64;
+                analyser.fftSize = 256; // Increased FFT size for better audio resolution
+                analyser.smoothingTimeConstant = 0.6; // Added smoothing so lips don't jitter too fast
                 source.connect(analyser);
                 analyser.connect(ctx.destination);
                 (audio as any).__hasSourceNode = true;
-                
+
                 const dataArray = new Uint8Array(analyser.frequencyBinCount);
                 const updateLevel = () => {
                     if (audio.paused || audio.ended) {

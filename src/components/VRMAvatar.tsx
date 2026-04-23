@@ -130,16 +130,14 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                     const level = typeof window.currentTtsLevel === 'number' ? window.currentTtsLevel : 0;
                     
                     // Boosted sensitivity so the avatar picks up even quiet/bass-heavy PCM amplitudes 
-                    let mouthOpen = Math.min(Math.max(level * 5.5, 0), 1.0); 
+                    let mouthOpen = Math.min(Math.max(level * 3.0, 0), 1.0); 
 
                     // Fallback to basic random flap if using browser TTS which provides no PCM data or if analyser is missing
                     if ((mouthOpen === 0 || !window.isUsingRealPCM) && isSpeakingRef.current) {
-                        mouthOpen = Math.random() * 0.5 + 0.2;
+                        mouthOpen = Math.random() * 0.4 + 0.1;
                     }
                     
-                    // Boost the sensitivity significantly so the mouth moves more dramatically
-                    mouthOpen = Math.min(mouthOpen * 2.5, 1.0);
-                    
+                    // Smooth visual mouth opening to prevent robotic flashing open and closed
                     // Reset visemes
                     ['aa', 'ee', 'ih', 'oh', 'ou'].forEach(v => vrm?.expressionManager?.setValue(v, 0));
                     
