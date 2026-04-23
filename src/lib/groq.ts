@@ -219,26 +219,22 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
         }
         if (current.trim()) chunks.push(current.trim());
 
+        const client = getClient(); // Uses the singleton Groq client with the API Key
+
         const fetchChunk = async (chunkText: string, isFirst: boolean) => {
             const expressiveText = isFirst ? `[cheerful] [soft] ${chunkText}` : chunkText;
             // Orpheus has a strict 200 char limit
             const finalInput = expressiveText.length > 200 ? expressiveText.substring(0, 200) : expressiveText;
-
-            const response = await fetch("https://api.groq.com/openai/v1/audio/speech", {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    model: "canopylabs/orpheus-v1-english",
-                    voice: "autumn",
-                    input: finalInput,
-                    response_format: "wav"
-                })
+            
+            const response = await client.audio.speech.create({
+                model: "canopylabs/orpheus-v1-english",
+                voice: "autumn",
+                response_format: "wav",
+                input: finalInput,
             });
-            if (!response.ok) throw new Error(await response.text());
-            return response.blob();
+            
+            const arrayBuffer = await response.arrayBuffer();
+            return new Blob([arrayBuffer], { type: "audio/wav" });
         };
 
         const blobs = [];
