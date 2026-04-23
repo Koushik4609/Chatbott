@@ -3,7 +3,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPas
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD9HP6RiDWCNWMd-AarLcripr8qsrSP_T4",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
   authDomain: "chatbot-3dd23.firebaseapp.com",
   projectId: "chatbot-3dd23",
   storageBucket: "chatbot-3dd23.firebasestorage.app",
