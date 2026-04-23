@@ -1,7 +1,8 @@
+
 import * as pdfjs from 'pdfjs-dist';
 
-// Configure PDF.js worker using a local file in the public directory
-pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+// Use the bundled modern minified worker from cdnjs, ensuring it matches the exact version. This bypasses Vercel/Brave origin blocking.
+pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
 
 /**
  * Extracts text content from a PDF file provided as a Uint8Array.

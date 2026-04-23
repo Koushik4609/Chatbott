@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, initializeFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
@@ -14,7 +14,10 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+// Use experimentalAutoDetectLongPolling to bypass Brave/Adblocker websocket blocking
+const db = initializeFirestore(app, {
+  experimentalAutoDetectLongPolling: true
+});
 
 // Explicitly force unlimited local persistence to survive all reloads & tab closes
 setPersistence(auth, browserLocalPersistence).catch((error) => {
