@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUp, Plus, Mic, X, FileIcon, Square } from 'lucide-react';
 import { extractTextFromPdf } from '../lib/pdf-utils';
+import Tesseract from 'tesseract.js';
 
 export interface FileAttachment {
     name: string;
@@ -157,6 +158,19 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                         console.error("PDF Extraction Error:", err);
                         // Still mark as processed so it doesn't hang
                     }
+                } else if (file.type.startsWith('image/')) {
+                    try {
+                        const result = await Tesseract.recognize(file, 'eng');
+                        extractedText = result.data.text;
+                    } catch (err) {
+                        console.error("Image OCR Error:", err);
+                    }
+                } else if (file.type.startsWith('text/')) {
+                    try {
+                        extractedText = await file.text();
+                    } catch (err) {
+                        console.error("Text Extraction Error:", err);
+                    }
                 }
 
                 setFiles(prev => prev.map((f, idx) => 
@@ -275,6 +289,17 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                                 onClick={(e) => { setInput("Extract the key concepts from this document and create 5 flashcards."); handleSubmit(e); }}
                             >
                                 Make Flashcards
+                            </button>
+                        </div>
+                    )}
+                    {files.some(f => f.type.startsWith('image/') && f.processed && f.extractedText?.trim()) && (
+                        <div style={{ display: 'flex', gap: '0.5rem', width: '100%', marginTop: '0.25rem' }}>
+                            <button 
+                                type="button"
+                                style={{ fontSize: '0.75rem', padding: '0.25rem 0.75rem', borderRadius: '15px', background: 'var(--brand-primary)', color: 'white', border: 'none', cursor: 'pointer' }}
+                                onClick={(e) => { setInput("Explain the text found in this image."); handleSubmit(e); }}
+                            >
+                                Explain Image Text
                             </button>
                         </div>
                     )}

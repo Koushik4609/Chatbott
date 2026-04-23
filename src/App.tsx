@@ -364,22 +364,22 @@ function App() {
     const userParts: ChatPart[] = [];
     if (text.trim()) userParts.push({ text: text.trim() });
 
-    // Handle files: PDFs go to text parts as hidden context, images go to inline_data
+    // Handle files: text content goes to text parts as hidden context, images also go to inline_data
     files.forEach(file => {
-      if (file.type === 'application/pdf') {
-        if (file.extractedText) {
-          userParts.push({
-            text: `[DOCUMENT CONTENT: ${file.name}]\n${file.extractedText}`,
-            isContext: true // Mark as hidden context
-          });
-        } else {
-          // If extraction failed, send a small indicator
-          userParts.push({
-            text: `[System: Attempted to process ${file.name} but extraction failed. Only the filename was provided.]`,
-            isContext: true
-          });
-        }
-      } else {
+      if (file.extractedText) {
+        userParts.push({
+          text: `[DOCUMENT/IMAGE CONTENT: ${file.name}]\n${file.extractedText}`,
+          isContext: true // Mark as hidden context
+        });
+      } else if (file.type === 'application/pdf') {
+        // If extraction failed for PDF
+        userParts.push({
+          text: `[System: Attempted to process ${file.name} but extraction failed. Only the filename was provided.]`,
+          isContext: true
+        });
+      }
+
+      if (file.type.startsWith('image/')) {
         userParts.push({
           inline_data: {
             mime_type: file.type,
