@@ -1,9 +1,8 @@
 import * as pdfjs from 'pdfjs-dist';
 
-// Use the bundled modern minified worker from cdnjs, ensuring it matches 
-// the exact version. This bypasses Vercel/Brave origin blocking.
-// Using local worker rather than CDN to avoid network fetch delays
-pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
+// Use the local worker file from the public folder.
+// This is the most reliable way to avoid Vercel and browser blocking issues.
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 /**
  * Extracts text content from a PDF file provided as a Uint8Array.
