@@ -23,7 +23,7 @@ import { FlashcardsView } from './components/FlashcardsView';
 import { AuthView } from './components/AuthView';
 import { auth, onAuthStateChanged, signOut } from './lib/firebase';
 import type { DashboardStats } from './components/DashboardView';
-import { saveChat, loadChats } from './utils/chat';
+import { saveChat } from './utils/chat';
 import './index.css';
 
 export interface Session {
@@ -157,13 +157,14 @@ function App() {
         setUserName(finalName);
         localStorage.setItem('user-name', finalName);
 
-        // Load Firestore chat history upon login
+        // By default, just initialize an empty chat or let it be 'New Session'
+        // Avoid pre-loading the entire history immediately into the "New Session"
+        // Users expect a clean slate when they open the app.
+        
+        /* 
+        // We disable this auto-load feature to prevent old chats blocking the new chat UI
         loadChats().then((chats: any[]) => {
           if (chats.length > 0) {
-            // Simply map the simplified chat docs into the local message UI format. 
-            // NOTE: Doing a pure simplistic override since the user requested "setMessages(chats)".
-            // However, the current app has its own Session architecture. To fulfill the strict request,
-            // we will format them as Message[] types and inject them into the active chat display.
             const historyMessages: Message[] = chats.flatMap(chat => [
               {
                 id: `${chat.id}-user`,
@@ -178,9 +179,11 @@ function App() {
                 isStreaming: false
               }
             ]);
-            setMessages(historyMessages);
+            // Do not override user's active context here directly
+            // setMessages(historyMessages);
           }
         }).catch(err => console.error("Error loading history: ", err));
+        */
 
       } else {
         setIsAuthenticated(false);
