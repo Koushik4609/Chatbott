@@ -432,6 +432,9 @@ function App() {
       }]);
 
       for await (const chunk of responseStream) {
+        // Introduced an artificial delay to make the reading experience feel more natural
+        // since the API returns chunks extremely fast.
+        await new Promise(r => setTimeout(r, 20)); 
         streamedResponse += chunk;
         setMessages((prev) =>
           prev.map(msg =>
