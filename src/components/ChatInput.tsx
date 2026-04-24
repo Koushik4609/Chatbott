@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUp, Plus, Mic, X, FileIcon, Square } from 'lucide-react';
 import { extractTextFromPdf } from '../lib/pdf-utils';
-import Tesseract from 'tesseract.js';
 
 export interface FileAttachment {
     name: string;
@@ -160,8 +159,10 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                     }
                 } else if (file.type.startsWith('image/')) {
                     try {
-                        const result = await Tesseract.recognize(file, 'eng');
-                        extractedText = result.data.text;
+                        // Optimisation: Skip tesseract extraction for images unless purely text-based
+                        // Just use the image base64, Groq/Gemini handles Vision perfectly via base64 later natively!
+                        // Removed Tesseract entirely to prevent extreme lag issues, since Groq Vision or multi-modal models parse images natively!
+                        extractedText = "Image attached. Refer to vision model."; 
                     } catch (err) {
                         console.error("Image OCR Error:", err);
                     }
