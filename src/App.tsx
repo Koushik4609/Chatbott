@@ -804,6 +804,16 @@ function App() {
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Target Exam</div>
             <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{targetExam.date} • {targetExam.title.length > 20 ? targetExam.title.substring(0, 20) + '...' : targetExam.title}</div>
           </div>
+          <button 
+            onClick={() => setTargetExam(null)} 
+            style={{ 
+              background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer',
+              marginLeft: '8px', padding: '4px', display: 'flex', alignItems: 'center'
+            }}
+            title="Clear Exam"
+          >
+            <X size={16} />
+          </button>
         </div>
       )}
     </div>
