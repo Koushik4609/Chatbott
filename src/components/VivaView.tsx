@@ -352,19 +352,32 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                     currentAudioRef.current = null;
                     URL.revokeObjectURL(audioUrl);
                 };
+                
+                let playFailed = false;
+
                 audio.onerror = () => {
                     setIsSpeaking(false);
                     setIsTimerRunning(true);
                     URL.revokeObjectURL(audioUrl);
+                    playFailed = true;
                 };
 
-                await audio.play().catch(async () => {
-                    console.warn("Autoplay blocked, retrying...");
-                    await new Promise(res => setTimeout(res, 300));
-                    audio.play();
-                });
-                console.log('✅ ElevenLabs successfully played');
-                return;
+                try {
+                    await audio.play().catch(async () => {
+                        console.warn("Autoplay blocked, retrying...");
+                        await new Promise(res => setTimeout(res, 300));
+                        await audio.play();
+                    });
+                } catch (playErr) {
+                    playFailed = true;
+                }
+
+                if (!playFailed) {
+                    console.log('✅ ElevenLabs successfully played');
+                    return;
+                } else {
+                    console.warn("Failed to play ElevenLabs Audio element.");
+                }
             } catch (err) {
                 console.error("ElevenLabs Error, falling back to Groq TTS:", err);
             }
@@ -409,19 +422,32 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
                     currentAudioRef.current = null;
                     URL.revokeObjectURL(audioUrl);
                 };
+                
+                let playFailed = false;
+
                 audio.onerror = () => {
                     setIsSpeaking(false);
                     setIsTimerRunning(true);
                     URL.revokeObjectURL(audioUrl);
+                    playFailed = true;
                 };
 
-                await audio.play().catch(async () => {
-                    console.warn("Autoplay blocked, retrying...");
-                    await new Promise(res => setTimeout(res, 300));
-                    audio.play();
-                });
-                console.log('✅ Groq Orpheus TTS playing successfully');
-                return;
+                try {
+                    await audio.play().catch(async () => {
+                        console.warn("Autoplay blocked, retrying...");
+                        await new Promise(res => setTimeout(res, 300));
+                        await audio.play();
+                    });
+                } catch (playErr) {
+                    playFailed = true;
+                }
+
+                if (!playFailed) {
+                    console.log('✅ Groq Orpheus TTS playing successfully');
+                    return;
+                } else {
+                    console.warn("Failed to play Groq Audio element.");
+                }
             }
         } catch (err) {
             console.error("Groq TTS failed, trying browser default:", err);
