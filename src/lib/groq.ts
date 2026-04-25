@@ -206,15 +206,17 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
             let sentence = s;
             // If a single sentence is extremely long, split it hard
             while (sentence.length > 180) {
-                chunks.push(sentence.substring(0, 180).trim());
-                sentence = sentence.substring(180);
+                // Ensure the chunk contains letters
+                const cut = sentence.substring(0, 180).trim();
+                if (cut) chunks.push(cut);
+                sentence = sentence.substring(180).trim();
             }
 
             if (current.length + sentence.length < 180) {
-                current += sentence;
+                current += sentence + " ";
             } else {
                 if (current.trim()) chunks.push(current.trim());
-                current = sentence;
+                current = sentence + " ";
             }
         }
         if (current.trim()) chunks.push(current.trim());
@@ -234,6 +236,9 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
             });
             
             const arrayBuffer = await response.arrayBuffer();
+            if (arrayBuffer.byteLength === 0) {
+                throw new Error("Empty audio buffer received from Orpheus");
+            }
             return new Blob([arrayBuffer], { type: "audio/wav" });
         };
 
@@ -252,6 +257,8 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
 
         // Dynamic WAV concatenator that parses RIFF chunks
         const buffers = await Promise.all(blobs.map(b => b.arrayBuffer()));
+        const validBuffers = buffers.filter(b => b.byteLength > 44);
+        if (validBuffers.length === 0) return null;
         
         const getDataChunk = (buf: ArrayBuffer) => {
             const view = new DataView(buf);
@@ -267,7 +274,7 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
             return { offset: 44, size: buf.byteLength - 44 };
         };
 
-        const parsedBufs = buffers.map(b => {
+        const parsedBufs = validBuffers.map(b => {
              const dataMeta = getDataChunk(b);
              return { buf: b, dataOffset: dataMeta.offset, dataSize: dataMeta.size };
         });

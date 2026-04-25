@@ -377,7 +377,7 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             const audioBlob = await groqTextToSpeech(cleanText);
             if (currentSpeakId !== speakIdRef.current) return;
 
-            if (audioBlob) {
+            if (audioBlob && audioBlob.size > 0) {
                 const audioUrl = URL.createObjectURL(audioBlob);
                 const audio = new Audio(audioUrl);
                 currentAudioRef.current = audio;
