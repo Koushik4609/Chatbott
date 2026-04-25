@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { VRMLoaderPlugin, VRMUtils, VRM } from '@pixiv/three-vrm';
 
 declare global {
@@ -53,6 +54,14 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
 
         const ambientLight = new THREE.AmbientLight(0xffffff, Math.PI * 0.5);
         scene.add(ambientLight);
+
+        const orbitControls = new OrbitControls(camera, renderer.domElement);
+        orbitControls.enableDamping = true;
+        orbitControls.dampingFactor = 0.05;
+        orbitControls.enablePan = true;
+        orbitControls.enableZoom = true;
+        orbitControls.target.set(0.0, 1.15, 0.0); // look at the face/bust area
+        orbitControls.update();
 
         const loader = new GLTFLoader();
         loader.register((parser) => {
@@ -109,6 +118,8 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
                 }
                 vrm.update(deltaTime);
             }
+            
+            orbitControls.update(); // Update controls for damping
 
             renderer.render(scene, camera);
         };
@@ -123,6 +134,15 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
         };
         window.addEventListener('resize', handleResize);
 
+        return () => {
+            if (reqAnimFrameRef.current) cancelAnimationFrame(reqAnimFrameRef.current);
+            window.removeEventListener('resize', handleResize);
+            orbitControls.dispose();
+            renderer.dispose();
+        };
+    }, []);
+
+    useEffect(() => {
         const updateMouth = () => {
             const vrm = vrmRef.current;
             if (vrm && vrm?.expressionManager) {
@@ -196,17 +216,7 @@ export const VRMAvatar: React.FC<VRMAvatarProps> = ({ status }) => {
         };
 
         const interval = setInterval(updateMouth, 30);
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            clearInterval(interval);
-            if (reqAnimFrameRef.current) cancelAnimationFrame(reqAnimFrameRef.current);
-            if (vrmRef.current) {
-                scene.remove(vrmRef.current.scene);
-                VRMUtils.deepDispose(vrmRef.current.scene);
-            }
-            renderer.dispose();
-        };
+        return () => clearInterval(interval);
     }, []);
 
     return (
