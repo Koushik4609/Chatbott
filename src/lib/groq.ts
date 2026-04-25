@@ -239,73 +239,126 @@ export async function groqTextToSpeech(text: string): Promise<Blob | null> {
             if (arrayBuffer.byteLength === 0) {
                 throw new Error("Empty audio buffer received from Orpheus");
             }
-            return new Blob([arrayBuffer], { type: "audio/wav" });
+            return arrayBuffer;
         };
 
-        const blobs = [];
+        const arrayBuffers: ArrayBuffer[] = [];
         for (let i = 0; i < chunks.length; i++) {
             try {
-                blobs.push(await fetchChunk(chunks[i], i === 0));
+                const buf = await fetchChunk(chunks[i], i === 0);
+                if (buf.byteLength > 44) {
+                    arrayBuffers.push(buf);
+                }
                 await new Promise(res => setTimeout(res, 350)); // Prevent Orpheus rate limits
             } catch (err) {
                 console.error("Failed a TTS chunk:", err);
             }
         }
 
-        if (blobs.length === 0) return null;
-        if (blobs.length === 1) return blobs[0];
+        if (arrayBuffers.length === 0) return null;
+        if (arrayBuffers.length === 1) return new Blob([arrayBuffers[0]], { type: 'audio/wav' });
 
-        // Dynamic WAV concatenator that parses RIFF chunks
-        const buffers = await Promise.all(blobs.map(b => b.arrayBuffer()));
-        const validBuffers = buffers.filter(b => b.byteLength > 44);
-        if (validBuffers.length === 0) return null;
+        // Use standard AudioContext to flawlessly decode and merge buffers rather than manually hacking RIFF headers
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        const ctx = new AudioContextClass();
         
-        const getDataChunk = (buf: ArrayBuffer) => {
-            const view = new DataView(buf);
-            let offset = 12; // Skip 'RIFF', size, 'WAVE'
-            while (offset < view.byteLength) {
-                const chunkId = String.fromCharCode(view.getUint8(offset), view.getUint8(offset+1), view.getUint8(offset+2), view.getUint8(offset+3));
-                const chunkSize = view.getUint32(offset + 4, true);
-                if (chunkId === 'data') {
-                    return { offset: offset + 8, size: chunkSize };
-                }
-                offset += 8 + chunkSize;
+        const audioBuffers: AudioBuffer[] = [];
+        for (const buf of arrayBuffers) {
+            try {
+                // Decode each chunk natively
+                const decoded = await ctx.decodeAudioData(buf);
+                audioBuffers.push(decoded);
+            } catch (e) {
+                console.warn("Failed to decode a buffer chunk:", e);
             }
-            return { offset: 44, size: buf.byteLength - 44 };
-        };
-
-        const parsedBufs = validBuffers.map(b => {
-             const dataMeta = getDataChunk(b);
-             return { buf: b, dataOffset: dataMeta.offset, dataSize: dataMeta.size };
-        });
-
-        const firstHeaderSize = parsedBufs[0].dataOffset;
-        const totalPcmLength = parsedBufs.reduce((acc, pb) => acc + pb.dataSize, 0);
-        
-        const result = new Uint8Array(firstHeaderSize + totalPcmLength);
-        
-        // Copy the header chunk from the first buffer
-        result.set(new Uint8Array(parsedBufs[0].buf.slice(0, firstHeaderSize)), 0);
-        
-        const finalView = new DataView(result.buffer);
-        // Correct RIFF overall chunk size
-        finalView.setUint32(4, result.length - 8, true);
-        // Correct the "data" subchunk size based on offset
-        finalView.setUint32(firstHeaderSize - 4, totalPcmLength, true);
-        
-        let writeOffset = firstHeaderSize;
-        for (const pb of parsedBufs) {
-            result.set(new Uint8Array(pb.buf.slice(pb.dataOffset, pb.dataOffset + pb.dataSize)), writeOffset);
-            writeOffset += pb.dataSize;
         }
 
-        console.log("✅ Got stitched dynamically parsed audio from Groq");
-        return new Blob([result], { type: 'audio/wav' });
+        if (audioBuffers.length === 0) {
+            ctx.close();
+            return null;
+        }
+
+        const totalLength = audioBuffers.reduce((acc, curr) => acc + curr.length, 0);
+        // We assume 44100 Hz, but we just use the first buffer's sample rate to be safe
+        const sampleRate = audioBuffers[0].sampleRate;
+        const numberOfChannels = audioBuffers[0].numberOfChannels;
+
+        const offlineCtx = new OfflineAudioContext(numberOfChannels, totalLength, sampleRate);
+        
+        let startOffset = 0;
+        for (const outBuf of audioBuffers) {
+            const source = offlineCtx.createBufferSource();
+            source.buffer = outBuf;
+            source.connect(offlineCtx.destination);
+            source.start(startOffset);
+            startOffset += outBuf.duration;
+        }
+
+        const renderedBuffer = await offlineCtx.startRendering();
+        ctx.close();
+
+        // Convert rendered AudioBuffer back to a valid WAV Blob using a DataView
+        // This ensures a 100% compliant WAV file every time
+        const wavBlob = audioBufferToWavBlob(renderedBuffer);
+        console.log("✅ Got stitched AUDIO CONTEXT cleanly parsed audio from Groq");
+        return wavBlob;
 
     } catch (err) {
         console.error("Groq TTS error:", err);
         return null;
     }
+}
+
+// Helper to convert standard Web Audio API AudioBuffer to WAV Blob
+function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
+    const numOfChan = buffer.numberOfChannels;
+    const length = buffer.length * numOfChan * 2 + 44;
+    const arrayBuffer = new ArrayBuffer(length);
+    const view = new DataView(arrayBuffer);
+    const channels = [];
+    let sample;
+    let offset = 0;
+    let pos = 0;
+
+    const setUint16 = (data: number) => {
+        view.setUint16(pos, data, true);
+        pos += 2;
+    };
+    const setUint32 = (data: number) => {
+        view.setUint32(pos, data, true);
+        pos += 4;
+    };
+
+    // write WAVE header
+    setUint32(0x46464952); // "RIFF"
+    setUint32(length - 8); // file length - 8
+    setUint32(0x45564157); // "WAVE"
+    setUint32(0x20746d66); // "fmt " chunk
+    setUint32(16); // length = 16
+    setUint16(1); // PCM (uncompressed)
+    setUint16(numOfChan);
+    setUint32(buffer.sampleRate);
+    setUint32(buffer.sampleRate * 2 * numOfChan); // avg. bytes/sec
+    setUint16(numOfChan * 2); // block-align
+    setUint16(16); // 16-bit
+    setUint32(0x61746164); // "data" - chunk
+    setUint32(length - pos - 4); // chunk length
+
+    for (let i = 0; i < buffer.numberOfChannels; i++) {
+        channels.push(buffer.getChannelData(i));
+    }
+
+    while (offset < buffer.length) {
+        for (let i = 0; i < numOfChan; i++) {
+            sample = Math.max(-1, Math.min(1, channels[i][offset])); // clamp
+            sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0; // scale
+            view.setInt16(pos, sample, true); // write 16-bit
+            pos += 2;
+        }
+        offset++;
+    }
+
+    return new Blob([arrayBuffer], { type: "audio/wav" });
 }
 
 export async function transcribeAudio(audioBlob: Blob): Promise<string> {
