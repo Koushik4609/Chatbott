@@ -520,7 +520,13 @@ export function VivaView({ mode, addXP, onVivaCompleted }: VivaViewProps) {
             stopAudioVisualizer();
         } else {
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    audio: {
+                        echoCancellation: false,
+                        noiseSuppression: false,
+                        autoGainControl: false
+                    } 
+                });
                 streamRef.current = stream;
                 const mediaRecorder = new MediaRecorder(stream);
                 mediaRecorderRef.current = mediaRecorder;

@@ -351,7 +351,7 @@ function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
     while (offset < buffer.length) {
         for (let i = 0; i < numOfChan; i++) {
             sample = Math.max(-1, Math.min(1, channels[i][offset])); // clamp
-            sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0; // scale
+            sample = (sample < 0 ? sample * 32768 : sample * 32767) | 0; // scale
             view.setInt16(pos, sample, true); // write 16-bit
             pos += 2;
         }
