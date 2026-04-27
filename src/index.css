@@ -447,7 +447,7 @@ body {
 .message-bubble {
   max-width: 85%;
   padding: 0.75rem 1rem;
-  font-size: 1.05rem;
+  font-size: inherit;
   line-height: 1.6;
   word-wrap: break-word;
   color: var(--text-primary);
@@ -1495,9 +1495,9 @@ textarea::placeholder {
   margin-bottom: 0.75rem;
 }
 
-.font-small { font-size: 0.9rem; }
-.font-medium { font-size: 1.05rem; }
-.font-large { font-size: 1.2rem; }
+.font-small, .font-small .message-bubble { font-size: 0.9rem; }
+.font-medium, .font-medium .message-bubble { font-size: 1.05rem; }
+.font-large, .font-large .message-bubble { font-size: 1.2rem; }
 
 /* Options Grid for Settings */
 .options-grid {
