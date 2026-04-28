@@ -66,7 +66,10 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                         streamRef.current = null;
                     }
                     
-                    const mimeType = mediaRecorderRef.current?.mimeType || 'audio/webm';
+                    let mimeType = mediaRecorderRef.current?.mimeType;
+                    if (!mimeType) {
+                        mimeType = navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome') ? 'audio/mp4' : 'audio/webm';
+                    }
                     const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
                     audioChunksRef.current = [];
                     
