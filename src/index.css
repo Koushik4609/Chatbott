@@ -2050,3 +2050,9 @@ textarea::placeholder {
 .auth-toggle-btn:hover {
   text-decoration: underline;
 }
+.chat-input-wrapper {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+}

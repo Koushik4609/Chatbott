@@ -89,7 +89,7 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                     }
                 };
 
-                mediaRecorder.start(1000); // Collect data every second
+                mediaRecorder.start(); // Start without timeslice for better cross-browser compatibility
                 setIsRecording(true);
             } catch (err) {
                 console.error("Failed to start recording:", err);
