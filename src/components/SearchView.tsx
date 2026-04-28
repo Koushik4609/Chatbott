@@ -17,7 +17,7 @@ export function SearchView({ sessions, notes, onSelectSession, onDeleteNote, onD
     const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
     const filteredSessions = sessions.filter(session => 
-        session.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (session.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         session.messages?.some((msg: Message) => 
             msg.parts?.some((part: ChatPart) => 
                 part.text && part.text.toLowerCase().includes(searchTerm.toLowerCase())
@@ -26,8 +26,8 @@ export function SearchView({ sessions, notes, onSelectSession, onDeleteNote, onD
     ).sort((a, b) => b.lastUpdated - a.lastUpdated);
 
     const filteredNotes = notes.filter(note => 
-        note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        note.content.toLowerCase().includes(searchTerm.toLowerCase())
+        (note.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (note.content || '').toLowerCase().includes(searchTerm.toLowerCase())
     ).sort((a, b) => b.timestamp - a.timestamp);
 
     const hasResults = filteredSessions.length > 0 || filteredNotes.length > 0;

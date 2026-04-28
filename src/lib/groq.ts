@@ -351,7 +351,7 @@ function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
     while (offset < buffer.length) {
         for (let i = 0; i < numOfChan; i++) {
             sample = Math.max(-1, Math.min(1, channels[i][offset])); // clamp
-            sample = (sample < 0 ? sample * 32768 : sample * 32767) | 0; // scale
+            sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0; // scale
             view.setInt16(pos, sample, true); // write 16-bit
             pos += 2;
         }
@@ -364,8 +364,13 @@ function audioBufferToWavBlob(buffer: AudioBuffer): Blob {
 export async function transcribeAudio(audioBlob: Blob): Promise<string> {
     const client = getClient();
     
+    let extension = 'webm';
+    if (audioBlob.type.includes('mp4')) extension = 'm4a';
+    else if (audioBlob.type.includes('ogg')) extension = 'ogg';
+    else if (audioBlob.type.includes('wav')) extension = 'wav';
+
     // Groq expects a File object with a proper extension/mime type
-    const file = new File([audioBlob], "recording.webm", { type: audioBlob.type });
+    const file = new File([audioBlob], `recording.${extension}`, { type: audioBlob.type });
 
     try {
         const transcription = await client.audio.transcriptions.create({

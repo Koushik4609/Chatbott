@@ -509,8 +509,6 @@ function App() {
       let errorMessage = "I'm having trouble connecting to Groq right now.";
       if (error.message?.includes("VITE_GROQ_API_KEY")) {
         errorMessage = "Missing `VITE_GROQ_API_KEY` in `.env`. Please add it and restart the server.";
-      } else if (error.message?.includes("invalid_api_key") || error.status === 401) {
-        errorMessage = "Your Groq API key is invalid or has expired. Please get a new key from https://console.groq.com/keys, update your `.env` file with the new `VITE_GROQ_API_KEY`, and restart your server.";
       } else if (error.status === 429 || error.message?.includes("429") || error.message?.includes("rate_limit")) {
         errorMessage = "The Groq API rate limit has been exceeded. Please wait a moment or check your account.";
       } else if (error.message) {

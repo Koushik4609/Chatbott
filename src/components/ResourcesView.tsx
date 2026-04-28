@@ -113,8 +113,8 @@ export function ResourcesView() {
     };
 
     const filteredResources = resources.filter(r => {
-        const matchesSearch = r.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                              r.category.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesSearch = (r.title || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+                              (r.category || '').toLowerCase().includes(searchTerm.toLowerCase());
         const matchesFilter = activeFilter === 'All' || 
                               (activeFilter === 'Pinned' ? r.isFavorite : r.category === activeFilter);
         return matchesSearch && matchesFilter;
