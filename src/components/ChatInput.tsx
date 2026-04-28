@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
-import { ArrowUp, Plus, Mic, X, FileIcon, Square } from 'lucide-react';
+import { ArrowUp, Plus, Mic, X, FileIcon, Square, Loader2 } from 'lucide-react';
 import { extractTextFromPdf } from '../lib/pdf-utils';
+import { transcribeAudio } from '../lib/groq';
 
 export interface FileAttachment {
     name: string;
@@ -16,43 +17,16 @@ interface ChatInputProps {
     suggestions?: string[];
 }
 
-interface SpeechRecognitionConstructor {
-    new (): SpeechRecognition;
-}
-
-interface SpeechRecognition extends EventTarget {
-    continuous: boolean;
-    interimResults: boolean;
-    onresult: (event: SpeechRecognitionEvent) => void;
-    onerror: (event: { error: string }) => void;
-    onend: () => void;
-    start: () => void;
-    stop: () => void;
-}
-
-// Minimal types for SpeechRecognition
-interface SpeechRecognitionResult {
-    isFinal: boolean;
-    [index: number]: { transcript: string };
-}
-
-interface SpeechRecognitionResultList {
-    length: number;
-    [index: number]: SpeechRecognitionResult;
-}
-
-interface SpeechRecognitionEvent {
-    resultIndex: number;
-    results: SpeechRecognitionResultList;
-}
-
 export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInputProps) {
     const [input, setInput] = useState('');
     const [files, setFiles] = useState<FileAttachment[]>([]);
     const [isRecording, setIsRecording] = useState(false);
+    const [isProcessingAudio, setIsProcessingAudio] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
+    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+    const streamRef = useRef<MediaStream | null>(null);
+    const audioChunksRef = useRef<Blob[]>([]);
 
     useEffect(() => {
         if (textareaRef.current) {
@@ -64,50 +38,54 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
     // Feature: Stop recording if user manually clears the text
     useEffect(() => {
         if (isRecording && input === '') {
-            recognitionRef.current?.stop();
-            // isRecording will be set to false by recognition.onend
+            mediaRecorderRef.current?.stop();
         }
     }, [input, isRecording]);
 
-    // Initialize Speech Recognition
-    useEffect(() => {
-        const globalRef = window as unknown as { SpeechRecognition: SpeechRecognitionConstructor; webkitSpeechRecognition: SpeechRecognitionConstructor };
-        const SpeechRecognition = globalRef.SpeechRecognition || globalRef.webkitSpeechRecognition;
-        if (SpeechRecognition) {
-            recognitionRef.current = new SpeechRecognition();
-            recognitionRef.current.continuous = true;
-            recognitionRef.current.interimResults = false;
-
-            recognitionRef.current.onresult = (event: SpeechRecognitionEvent) => {
-                let finalTranscript = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
-                    if (event.results[i].isFinal) {
-                        finalTranscript += event.results[i][0].transcript;
-                    }
-                }
-                if (finalTranscript) {
-                    setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + finalTranscript);
-                }
-            };
-
-            recognitionRef.current.onerror = (event: { error: string }) => {
-                console.error('Speech Recognition Error:', event.error);
-                setIsRecording(false);
-            };
-
-            recognitionRef.current.onend = () => {
-                setIsRecording(false);
-            };
-        }
-    }, []);
-
-    const toggleRecording = () => {
+    const toggleRecording = async () => {
         if (isRecording) {
-            recognitionRef.current?.stop();
+            mediaRecorderRef.current?.stop();
             setIsRecording(false);
         } else {
             try {
-                recognitionRef.current?.start();
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                streamRef.current = stream;
+                const mediaRecorder = new MediaRecorder(stream);
+                mediaRecorderRef.current = mediaRecorder;
+                audioChunksRef.current = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunksRef.current.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = async () => {
+                    if (streamRef.current) {
+                        streamRef.current.getTracks().forEach(track => track.stop());
+                        streamRef.current = null;
+                    }
+                    
+                    const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+                    audioChunksRef.current = [];
+                    
+                    if (audioBlob.size > 0) {
+                        setIsProcessingAudio(true);
+                        try {
+                            const params = { audioBlob };
+                            const text = await transcribeAudio(params.audioBlob);
+                            if (text) {
+                                setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + text.trim());
+                            }
+                        } catch (err) {
+                            console.error("Transcription failed:", err);
+                        } finally {
+                            setIsProcessingAudio(false);
+                        }
+                    }
+                };
+
+                mediaRecorder.start(1000); // Collect data every second
                 setIsRecording(true);
             } catch (err) {
                 console.error("Failed to start recording:", err);
@@ -192,7 +170,7 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
         setFiles(files.filter((_, i) => i !== index));
     };
 
-    const isProcessing = files.some(f => !f.processed);
+    const isProcessing = files.some(f => !f.processed) || isProcessingAudio;
 
     const handleSubmit = (e?: React.FormEvent) => {
         e?.preventDefault();
@@ -204,7 +182,7 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                 textareaRef.current.style.height = 'auto'; // Reset height
             }
             if (isRecording) {
-                recognitionRef.current?.stop();
+                mediaRecorderRef.current?.stop();
             }
         }
     };
@@ -223,7 +201,7 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
     };
 
     return (
-        <div className="input-area-wrapper">
+        <div className="chat-input-wrapper">
             {suggestions.length > 0 && !disabled && (
                 <div className="suggestions-bar" style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', overflowX: 'auto', paddingTop: '0.75rem', paddingBottom: '0.75rem', scrollbarWidth: 'none' }}>
                     {suggestions.map((suggestion, i) => (
@@ -335,18 +313,18 @@ export function ChatInput({ onSendMessage, disabled, suggestions = [] }: ChatInp
                     >
                         <ArrowUp size={20} strokeWidth={3} className={isProcessing ? 'opacity-50' : ''} />
                     </button>
+                ) : isProcessingAudio ? (
+                    <button 
+                        type="button" 
+                        className="input-icon-btn crystal-shimmer"
+                        disabled
+                        title="Transcribing..."
+                    >
+                        <Loader2 size={18} className="animate-spin" style={{ color: 'var(--brand-primary)' }} />
+                    </button>
                 ) : (
                     <button 
                         type="button" 
                         className={`input-icon-btn crystal-shimmer ${isRecording ? 'recording' : ''}`}
                         onClick={toggleRecording}
-                        title={isRecording ? "Stop Recording" : "Voice input"}
-                        disabled={isProcessing}
-                    >
-                        {isRecording ? <Square size={16} fill="var(--brand-primary)" stroke="none" className="stroke-animate" /> : <Mic size={18} className="stroke-animate" />}
-                    </button>
-                )}
-            </form>
-        </div>
-    );
-}
+                        title={isRecording ? "Stop Recording" : "Voice input"}                        disabled={isProcessing}                    >                        {isRecording ? <Square size={16} fill="var(--brand-primary)" stroke="none" className="stroke-animate" /> : <Mic size={18} className="stroke-animate" />}                    </button>                )}            </form>        </div>    );}
