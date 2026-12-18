@@ -147,9 +147,11 @@ export async function* streamChatResponse(
         dynamicContext = `\n\nCURRENT CONTEXT: The user has selected the "${contextItem}" workspace/tutor. Tailor your responses specifically to this subject.`;
     }
 
-    const model = (hasImage && import.meta.env.VITE_GROQ_VISION_MODEL)
+    const configuredModel = (hasImage && import.meta.env.VITE_GROQ_VISION_MODEL)
         ? import.meta.env.VITE_GROQ_VISION_MODEL
-        : (import.meta.env.VITE_GROQ_MODEL || 'llama-3.3-70b-versatile');
+        : import.meta.env.VITE_GROQ_MODEL;
+    const model = configuredModel || 'openai/gpt-oss-20b';
+    const fallbackModel = 'openai/gpt-oss-20b';
 
     const modeInstruction = MODE_INSTRUCTIONS[mode] || MODE_INSTRUCTIONS.normal;
 
@@ -161,19 +163,29 @@ export async function* streamChatResponse(
             ...messages,
         ];
         
-        // Only push user message if there is actual content
-        if (currentContent.length > 0) {
-            finalMessages.push({ role: 'user', content: currentContent });
-        } else if (messages.length === 0) {
-            // If it's empty history and empty current message, provide a default
-             finalMessages.push({ role: 'user', content: "Hello" });
+        let stream;
+        try {
+            stream = await client.chat.completions.create({
+                messages: finalMessages,
+                model,
+                stream: true,
+            });
+        } catch (error: any) {
+            const isMissingModel =
+                error?.status === 400 ||
+                error?.status === 404 ||
+                error?.error?.code === 'model_not_found';
+
+            if (!isMissingModel || model === fallbackModel) {
+                throw error;
+            }
+
+            stream = await client.chat.completions.create({
+                messages: finalMessages,
+                model: fallbackModel,
+                stream: true,
+            });
         }
-        
-        const stream = await client.chat.completions.create({
-            messages: finalMessages,
-            model: model,
-            stream: true,
-        });
 
         for await (const chunk of stream) {
             const content = chunk.choices[0]?.delta?.content || '';
